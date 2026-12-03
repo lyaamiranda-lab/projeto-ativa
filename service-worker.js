@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ativa-habitus-v110-push-em-segundo-plano';
+const CACHE_NAME = 'ativa-habitus-v111-teste-notificacao';
 const APP_FILES = [
   './',
   './index.html',
