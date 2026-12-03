@@ -31,8 +31,42 @@ Deno.serve(async (req) => {
 
   const db = createClient(supabaseUrl, serviceKey);
   webpush.setVapidDetails(vapidSubject, vapidPublic, vapidPrivate);
+
+  // A secured diagnostic mode sends one immediate push without changing or deleting subscriptions.
+  let requestBody: any = {};
+  try { requestBody = await req.json(); } catch { requestBody = {}; }
   const { data: subscriptions, error: subError } = await db.from("push_subscriptions").select("id,user_id,subscription,timezone");
   if (subError) return new Response(JSON.stringify({ error: subError.message }), { status: 500, headers: corsHeaders });
+
+  if (requestBody?.action === "test") {
+    const results = [];
+    for (const sub of subscriptions || []) {
+      try {
+        const result = await webpush.sendNotification(sub.subscription, JSON.stringify({
+          title: "Ativa Habitus — teste de notificação",
+          body: "Se você recebeu esta mensagem, o envio remoto está funcionando! 🌿",
+          url: "/projeto-ativa/",
+          tag: "ativa-habitus-push-diagnostic-" + Date.now()
+        }));
+        results.push({ subscription_id: sub.id, accepted_by_push_service: true, statusCode: result?.statusCode ?? 201 });
+      } catch (e) {
+        const err = e as any;
+        results.push({
+          subscription_id: sub.id,
+          accepted_by_push_service: false,
+          statusCode: err?.statusCode ?? null,
+          message: String(err?.message || err).slice(0, 500),
+          responseBody: String(err?.body || "").slice(0, 500)
+        });
+      }
+    }
+    return new Response(JSON.stringify({
+      ok: true,
+      mode: "diagnostic_test",
+      subscriptions_found: (subscriptions || []).length,
+      results
+    }), { headers: corsHeaders });
+  }
 
   let sent = 0, removed = 0, errors = 0;
   const userIds = [...new Set((subscriptions || []).map((s: any) => s.user_id))];
