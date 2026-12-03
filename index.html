@@ -217,6 +217,14 @@ function exportMonthlySummary() {
     const routine = Array.isArray(data.routineChecks?.[date]) ? new Set(data.routineChecks[date]).size : 0;
     rows.push([new Date(year, selectedDate.getMonth(), day).toLocaleDateString('pt-BR'), habits, routine]);
   }
+  rows.push([], ['Diário de presença', 'Humor', 'Gratidão', 'Reflexão']);
+  for (let day = 1; day <= daysInMonth; day++) {
+    const date = monthKey + '-' + String(day).padStart(2, '0');
+    const entry = data.journal?.[date];
+    if (entry && (entry.mood || entry.gratitude || entry.reflection)) {
+      rows.push([new Date(year, selectedDate.getMonth(), day).toLocaleDateString('pt-BR'), entry.mood || '', entry.gratitude || '', entry.reflection || '']);
+    }
+  }
   const csv = '\\uFEFF' + rows.map(row => row.map(value => '"' + String(value ?? '').replace(/"/g, '""') + '"').join(';')).join('\\r\\n');
   const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
   const url = URL.createObjectURL(blob);
