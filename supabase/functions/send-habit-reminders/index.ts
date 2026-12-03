@@ -68,7 +68,8 @@ Deno.serve(async (req) => {
     }), { headers: corsHeaders });
   }
 
-  let sent = 0, removed = 0, errors = 0;
+  let sent = 0, removed = 0, errors = 0, checked = 0, matched = 0, skippedDuplicate = 0;
+  const diagnostics: Array<Record<string, unknown>> = [];
   const userIds = [...new Set((subscriptions || []).map((s: any) => s.user_id))];
   const appDataByUser = new Map<string, any>();
   if (userIds.length) {
@@ -85,6 +86,7 @@ Deno.serve(async (req) => {
     const habits = Array.isArray(app.habits) ? app.habits : [];
     const completed = Array.isArray(app.checks?.[parts.date]) ? app.checks[parts.date] : [];
     for (const habit of habits) {
+      checked++;
       if (!habit || habit.active === false || !habit.id || !habit.title) continue;
       if (!habit.reminderPeriod || habit.reminderPeriod === "off") continue;
       const days = Array.isArray(habit.days) ? habit.days : [0,1,2,3,4,5,6];
@@ -92,14 +94,22 @@ Deno.serve(async (req) => {
       const target = habit.reminderPeriod === "custom"
         ? (habit.reminderTime || "08:00")
         : ({ morning: "08:00", afternoon: "14:00", evening: "19:00" } as Record<string,string>)[habit.reminderPeriod];
-      if (target !== parts.time) continue;
+      if (!target || !/^\d{2}:\d{2}$/.test(target)) continue;
+      const [targetHour, targetMinute] = target.split(":").map(Number);
+      const [currentHour, currentMinute] = parts.time.split(":").map(Number);
+      const minutesLate = (currentHour * 60 + currentMinute) - (targetHour * 60 + targetMinute);
+      // Allow a one-minute scheduling delay; the daily unique key prevents duplicate delivery.
+      if (minutesLate < 0 || minutesLate > 1) continue;
+      matched++;
 
       const { data: claim, error: claimError } = await db.from("push_notification_log")
         .insert({ subscription_id: sub.id, habit_id: String(habit.id), local_date: parts.date })
         .select("id").maybeSingle();
       if (claimError) {
-        if (claimError.code === "23505") continue;
-        errors++; continue;
+        if (claimError.code === "23505") { skippedDuplicate++; continue; }
+        errors++;
+        diagnostics.push({ subscription_id: sub.id, habit_id: String(habit.id), stage: "claim", message: claimError.message });
+        continue;
       }
       try {
         await webpush.sendNotification(sub.subscription, JSON.stringify({
@@ -109,6 +119,7 @@ Deno.serve(async (req) => {
           tag: "ativa-habitus-" + String(habit.id)
         }));
         sent++;
+        diagnostics.push({ subscription_id: sub.id, habit_id: String(habit.id), stage: "push", accepted: true });
       } catch (e) {
         await db.from("push_notification_log").delete().eq("id", claim?.id);
         const status = (e as any)?.statusCode;
@@ -116,8 +127,29 @@ Deno.serve(async (req) => {
           await db.from("push_subscriptions").delete().eq("id", sub.id);
           removed++;
         } else errors++;
+        diagnostics.push({
+          subscription_id: sub.id,
+          habit_id: String(habit.id),
+          stage: "push",
+          accepted: false,
+          statusCode: status ?? null,
+          message: String((e as any)?.message || e).slice(0, 400),
+          responseBody: String((e as any)?.body || "").slice(0, 400)
+        });
       }
     }
   }
-  return new Response(JSON.stringify({ ok: true, sent, removed, errors }), { headers: corsHeaders });
+  return new Response(JSON.stringify({
+    ok: true,
+    mode: "scheduled",
+    subscriptions_found: (subscriptions || []).length,
+    users_found: userIds.length,
+    habits_checked: checked,
+    reminders_matched: matched,
+    sent,
+    skipped_duplicate: skippedDuplicate,
+    removed,
+    errors,
+    diagnostics
+  }), { headers: corsHeaders });
 });
