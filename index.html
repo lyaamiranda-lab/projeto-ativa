@@ -207,7 +207,7 @@ function exportMonthlySummary() {
     ['Atividades da rotina concluídas', Object.entries(data.routineChecks || {}).filter(([date]) => date.startsWith(monthKey)).reduce((sum, [, ids]) => sum + (Array.isArray(ids) ? new Set(ids).size : 0), 0)],
     [],
     ['Área', 'Hábitos concluídos'],
-    ...[{key:'Corpo',label:'Corpo'},{key:'Mente',label:'Mente'},{key:'Fé',label:'Propósito'},{key:'Lar',label:'Lar'},{key:'Família',label:'Conexões'},{key:'Pessoal',label:'Pessoal'}].map(area => [area.label, Object.entries(data.checks || {}).filter(([date]) => date.startsWith(monthKey)).reduce((sum, [, ids]) => sum + [...new Set(ids)].filter(id => data.habits.some(h => h.id === id && h.pillar === area.key)).length, 0)]),
+    ...[{key:'Corpo',label:'Corpo'},{key:'Mente',label:'Mente'},{key:'Fé',label:'Propósito'},{key:'Lar',label:'Lar'},{key:'Família',label:'Conexões'}].map(area => [area.label, Object.entries(data.checks || {}).filter(([date]) => date.startsWith(monthKey)).reduce((sum, [, ids]) => sum + [...new Set(ids)].filter(id => data.habits.some(h => h.id === id && h.pillar === area.key)).length, 0)]),
     [],
     ['Data', 'Hábitos concluídos', 'Atividades da rotina']
   ];
