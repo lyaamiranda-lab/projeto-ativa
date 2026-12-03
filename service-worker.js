@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ativa-habitus-v111-teste-notificacao';
+const CACHE_NAME = 'ativa-habitus-v112-clique-notificacao';
 const APP_FILES = [
   './',
   './index.html',
@@ -78,11 +78,23 @@ self.addEventListener('push', event => {
 
 self.addEventListener('notificationclick', event => {
   event.notification.close();
-  const target = new URL(event.notification.data?.url || '/projeto-ativa/', self.location.origin).href;
+  const target = new URL(event.notification.data?.url || './', self.registration.scope).href;
   event.waitUntil((async () => {
     const clientsList = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
-    for (const client of clientsList) {
-      if (client.url.startsWith(self.location.origin) && 'focus' in client) return client.focus();
+    // Reaproveita uma janela do próprio aplicativo, levando-a para o destino do aviso.
+    const appClient = clientsList.find(client => {
+      try {
+        const url = new URL(client.url);
+        return url.origin === self.location.origin && url.pathname.startsWith(new URL(self.registration.scope).pathname);
+      } catch {
+        return false;
+      }
+    });
+    if (appClient) {
+      if ('navigate' in appClient && appClient.url !== target) {
+        try { await appClient.navigate(target); } catch (error) { console.warn('Não foi possível navegar para o lembrete:', error); }
+      }
+      if ('focus' in appClient) return appClient.focus();
     }
     if (self.clients.openWindow) return self.clients.openWindow(target);
   })());
