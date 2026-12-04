@@ -97,6 +97,15 @@ if (existsSync("supabase/migrations/20261112_protected_sync.sql")) {
   if (!syncSql.includes("is not distinct from p_expected_updated_at")) errors.push("Sincronização protegida deve validar a versão esperada");
 }
 
+
+for (const clientFile of ["index.html", "supabase-config.js", "service-worker.js"]) {
+  if (!existsSync(clientFile)) continue;
+  const clientSource = readFileSync(clientFile, "utf8");
+  if (/SUPABASE_SERVICE_ROLE_KEY|VAPID_PRIVATE_KEY|HABIT_PUSH_CRON_SECRET|sb_secret_[A-Za-z0-9_-]+/.test(clientSource)) {
+    errors.push(`Possível segredo administrativo encontrado em arquivo público: ${clientFile}`);
+  }
+}
+
 if (existsSync("privacidade.html")) {
   const privacy = readFileSync("privacidade.html", "utf8");
   if (!privacy.includes("lyakarla@hotmail.com")) errors.push("Política de privacidade sem contato de suporte");
