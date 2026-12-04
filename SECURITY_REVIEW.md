@@ -1,0 +1,57 @@
+# Ativa Habitus — revisão técnica de segurança
+
+Revisão estática do repositório em 04/12/2026. Este documento não é auditoria de penetração e não comprova a configuração real do projeto Supabase em produção.
+
+## Melhorias aplicadas nesta revisão
+
+- O modo de diagnóstico da Edge Function `send-habit-reminders` exigia o segredo de cron, mas antes percorria todas as inscrições push e podia enviar uma notificação de teste a todos os usuários inscritos.
+- O modo de diagnóstico foi alterado para exigir um `subscription_id` válido e enviar somente para a inscrição selecionada.
+- A validação automática agora verifica a presença desse limite no código.
+- O envio normal de lembretes continua usando a lista de inscrições e os dados de hábitos, com controle de duplicidade por inscrição, hábito e data local.
+
+## Controles observados no código
+
+### Autenticação e exclusão
+- A Edge Function de exclusão exige token Bearer.
+- O token é validado com Supabase Auth antes de obter o ID do usuário.
+- A função administrativa exclui somente o usuário autenticado identificado pelo token.
+- A limpeza de dados associados depende das chaves estrangeiras com `ON DELETE CASCADE` realmente aplicadas no banco; confirmar no Supabase.
+
+### Sincronização
+- A função SQL usa `SECURITY INVOKER`.
+- Exige usuário autenticado por `auth.uid()`.
+- A gravação compara o timestamp esperado para evitar sobrescrita silenciosa quando a versão remota mudou.
+- O isolamento efetivo também depende das políticas RLS e grants da tabela `user_app_data` no banco de produção.
+
+### Notificações
+- A tabela `push_subscriptions` habilita RLS e restringe as operações do usuário ao próprio `user_id`.
+- O log de notificações habilita RLS sem políticas para usuários finais, para uso da função administrativa.
+- Uma chave única impede duplicidade por inscrição, hábito e data.
+- O endpoint de lembretes exige `HABIT_PUSH_CRON_SECRET` e usa a chave de serviço apenas no servidor.
+- O modo de diagnóstico agora é limitado a uma inscrição escolhida.
+
+### Cliente público
+- O arquivo `supabase-config.js` contém URL, chave publicável e chave pública VAPID. A chave publicável e a VAPID pública não são segredos administrativos.
+- A revisão estática não encontrou chaves de serviço, VAPID privada ou segredo de cron nos arquivos públicos analisados.
+- O app usa conteúdo dinâmico em HTML e possui função de escape `esc()`; novos pontos que renderizem conteúdo do usuário devem manter escape contextual e validação.
+
+## Verificações pendentes no ambiente Supabase
+
+1. Conferir em Database > Tables se `user_app_data.user_id` referencia `auth.users(id)` com `ON DELETE CASCADE`.
+2. Conferir políticas RLS reais da tabela `user_app_data` para SELECT, INSERT e UPDATE, todas limitadas a `auth.uid() = user_id`.
+3. Confirmar que somente o servidor possui `SUPABASE_SERVICE_ROLE_KEY`, `VAPID_PRIVATE_KEY` e `HABIT_PUSH_CRON_SECRET`.
+4. Confirmar que `VAPID_SUBJECT` está configurado com um contato válido e que as chaves VAPID pública/privada correspondem.
+5. Confirmar agendamento da Edge Function e testar lembrete em uma conta de teste.
+6. Executar exclusão ponta a ponta com conta descartável e conferir ausência dos registros relacionados.
+7. Verificar retenção de backups e logs do provedor e ajustar a política de privacidade com prazos reais.
+
+## Observações para a política de privacidade e Play Console
+
+- A política descreve dados locais e dados que podem ser sincronizados. A declaração de Segurança dos dados deve refletir também os serviços técnicos que recebem dados.
+- O prazo de retenção de backups/logs do provedor não está definido nos arquivos revisados; não declarar um prazo até confirmar.
+- A exclusão pelo app remove a conta Auth; a exclusão em cascata depende do schema real. A página de privacidade não deve prometer mais do que o banco efetivamente executa.
+- O app orienta a evitar informações médicas e altamente sensíveis. Isso deve permanecer visível no produto e na ficha da loja.
+
+## Limites desta revisão
+
+Não foram executados testes autenticados no projeto Supabase, não foram inspecionados segredos do ambiente, não foi feito teste de invasão e não foi validado comportamento em aparelho Android. Os controles descritos são observações de código e precisam de confirmação operacional.
