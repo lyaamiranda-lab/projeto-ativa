@@ -14,6 +14,16 @@ Documento de trabalho para a primeira publicação Android. Não contém chaves 
 - Ainda não existe pacote Android AAB no repositório.
 - Ainda não há `/.well-known/assetlinks.json`; isso é esperado até definir o identificador do pacote e as chaves de assinatura.
 
+## Atenção: domínio e Digital Asset Links
+
+A URL atual é um GitHub Pages de projeto (`https://lyaamiranda-lab.github.io/projeto-ativa/`), ou seja, o aplicativo está em um caminho dentro do host `lyaamiranda-lab.github.io`. O arquivo Digital Asset Links precisa estar disponível na raiz do host em `https://lyaamiranda-lab.github.io/.well-known/assetlinks.json`, não dentro de `/projeto-ativa/`. Como esse host pode ser compartilhado com outros repositórios e não é um domínio próprio do projeto, não devemos presumir que seja possível publicar e manter esse arquivo na raiz com segurança.
+
+**Caminho recomendado antes de gerar o TWA:** avaliar um domínio próprio para o Ativa Habitus e apontar o GitHub Pages para ele (ou escolher uma hospedagem que permita servir o diretório `.well-known` na raiz do domínio). Só depois disso configurar o PWABuilder e gerar o `assetlinks.json`. Não gerar um arquivo com package ID ou fingerprint fictícios.
+
+## Ícones para empacotamento
+
+O manifesto atual declara ícones SVG. Para o pacote Android, preparar também arquivos PNG quadrados, preferencialmente 512×512 sem sombras, e uma versão maskable PNG com área segura. O PWABuilder recomenda PNG 512×512 para o ícone principal e PNG maskable para o campo de ícone adaptável.
+
 ## Valores que precisam ser decididos antes de gerar o pacote
 
 1. **Application ID / Package ID:** escolher um identificador permanente e exclusivo, em formato de domínio invertido (exemplo apenas ilustrativo: `br.com.exemplo.ativahabitus`). Não publicar antes de confirmar, pois o identificador será a identidade do app na loja.
