@@ -47,25 +47,14 @@ Deno.serve(async (req) => {
   });
   const userId = authData.user.id;
 
-  // Delete the Auth identity first. The push_subscriptions foreign key is ON DELETE CASCADE.
-  // If another table blocks deletion, Auth returns an error and the request can be safely retried.
+  // Deleting the Auth user triggers ON DELETE CASCADE for user_app_data
+  // and push_subscriptions; push_notification_log cascades from push_subscriptions.
   const { error: deleteAuthError } = await admin.auth.admin.deleteUser(userId);
   if (deleteAuthError) {
+    console.error("Account deletion failed:", deleteAuthError.message);
     return new Response(JSON.stringify({ success: false, error: "Account deletion failed" }), {
       status: 500, headers: corsHeaders,
     });
-  }
-
-  // Remove the app's synced profile data as well. This is idempotent if a foreign key
-  // already removed the row during Auth deletion.
-  const { error: dataError } = await admin.from("user_app_data").delete().eq("user_id", userId);
-  if (dataError) {
-    console.error("Account deleted but synced app data cleanup needs review:", dataError.message);
-    return new Response(JSON.stringify({
-      success: true,
-      cleanup_pending: true,
-      message: "Account deleted; data cleanup requires administrator review",
-    }), { status: 200, headers: corsHeaders });
   }
 
   return new Response(JSON.stringify({ success: true }), { status: 200, headers: corsHeaders });
