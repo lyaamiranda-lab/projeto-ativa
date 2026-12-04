@@ -1,0 +1,48 @@
+# Google Play — rascunho interno de Segurança dos dados
+
+Este documento é uma preparação para preencher a seção “Segurança dos dados” da Play Console. **Não é uma declaração final nem substitui a revisão do comportamento real do app e dos serviços contratados.** Respostas devem ser confirmadas pela titular antes do envio.
+
+## O que a revisão do código-fonte encontrou
+
+Na versão de `index.html` revisada em 04/12/2026:
+- Há armazenamento local via `localStorage`.
+- Há autenticação e sincronização via Supabase.
+- Há registro de inscrição de notificações push e fuso horário do dispositivo quando o usuário ativa esse recurso.
+- Não foram encontradas referências a geolocalização, câmera, microfone, analytics, Google Analytics ou SDK de publicidade no HTML revisado.
+- A ausência de uma referência no HTML não prova, por si só, que nenhum serviço externo processe dados. Revisar também as bibliotecas carregadas, Supabase e serviços de push antes de declarar.
+
+## Categorias de dados que podem estar envolvidas
+
+| Categoria provável | Exemplos no Ativa Habitus | Observação para a Play Console |
+|---|---|---|
+| Informações pessoais | E-mail de cadastro; nome/apelido se informado | Confirmar quais campos são obrigatórios e enviados ao servidor |
+| Conteúdo gerado pelo usuário | Hábitos, metas, rotina, anotações e diário | Parte pode ficar apenas no dispositivo; parte pode sincronizar com a conta |
+| Atividade no app | Marcações de hábitos, conclusão de tarefas e preferências | Declarar conforme os dados efetivamente transmitidos e armazenados |
+| Identificadores técnicos | Endpoint/token de push e dados técnicos da inscrição | Necessários para entregar notificações quando habilitadas |
+| Informações do dispositivo | Fuso horário associado à inscrição push | O código envia o fuso horário; não presumir coleta de outros dados do dispositivo |
+
+## Segurança, compartilhamento e exclusão
+
+- A autenticação, o armazenamento sincronizado e as inscrições push usam Supabase.
+- A inscrição push é opcional e habilitada pelo usuário.
+- O aplicativo oferece exclusão da conta autenticada; a página externa explica como solicitar ajuda se a exclusão no app falhar.
+- A exclusão não apaga cópias exportadas nem os dados que permanecem no armazenamento local do aparelho/navegador.
+- Não declarar que todos os dados são criptografados em repouso sem confirmação contratual/técnica do provedor. O tráfego do app deve ser servido por HTTPS.
+- A política atual informa que não há venda de informações nem uso de hábitos/diário para publicidade direcionada; confirmar que isso corresponde à operação real.
+
+## Perguntas que precisam de confirmação antes da declaração
+
+1. O aplicativo coleta ou transmite algum dado além dos itens listados acima?
+2. Algum dado é compartilhado com terceiros além dos provedores técnicos necessários (Supabase e serviços de push do navegador)?
+3. Há logs, backups ou retenção residual no Supabase após exclusão? Qual prazo?
+4. A conta pode ser criada por menores? Qual é o público-alvo pretendido na Play Console?
+5. O diário e as anotações podem conter dados de saúde ou outros dados sensíveis? O app deve orientar a não inserir esse tipo de informação.
+6. A política de privacidade descreve com precisão todos os dados, finalidades, provedores e prazos?
+
+## Próxima validação técnica
+
+- [ ] Revisar a configuração do Supabase e as políticas RLS.
+- [ ] Confirmar serviços externos carregados pelo app e pelo backend.
+- [ ] Testar exportação, restauração e exclusão com conta descartável.
+- [ ] Verificar se o pedido de exclusão remove a conta e os registros associados.
+- [ ] Só então preencher a declaração oficial da Play Console.
