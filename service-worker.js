@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ativa-habitus-v114-exclusao-conta';
+const CACHE_NAME = 'ativa-habitus-v115-politica-exclusao';
 const APP_FILES = [
   './',
   './index.html',
