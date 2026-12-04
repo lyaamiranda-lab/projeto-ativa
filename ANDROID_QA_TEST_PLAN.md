@@ -113,3 +113,11 @@ O primeiro lançamento só deve ser enviado quando os fluxos críticos (instala�
 - [ ] Validação de domínio, HTTPS e Digital Asset Links.
 - [ ] Validação final da ficha e Segurança dos dados na Play Console.
 - [ ] Build assinado APK/AAB e teste de instalação.
+
+
+## K. Segurança do modo de diagnóstico push
+
+- [x] Modo de teste remoto exige um `subscription_id` específico.
+- [x] O modo de teste não envia mais notificações de diagnóstico para todas as inscrições cadastradas.
+- [ ] Validar no Supabase com uma única conta/inscrição de teste após redeploy da Edge Function.
+- [ ] Confirmar que a chamada sem `subscription_id` retorna erro 400 e não envia notificações.
