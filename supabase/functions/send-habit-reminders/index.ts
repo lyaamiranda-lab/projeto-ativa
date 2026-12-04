@@ -39,8 +39,22 @@ Deno.serve(async (req) => {
   if (subError) return new Response(JSON.stringify({ error: subError.message }), { status: 500, headers: corsHeaders });
 
   if (requestBody?.action === "test") {
+    // Diagnostic sends are deliberately limited to one explicitly selected subscription.
+    // Never broadcast a test notification to every user of the app.
+    const targetId = Number(requestBody?.subscription_id);
+    if (!Number.isSafeInteger(targetId) || targetId <= 0) {
+      return new Response(JSON.stringify({
+        error: "For a diagnostic test, provide one valid subscription_id."
+      }), { status: 400, headers: corsHeaders });
+    }
+    const diagnosticTargets = (subscriptions || []).filter((sub: any) => sub.id === targetId);
+    if (!diagnosticTargets.length) {
+      return new Response(JSON.stringify({ error: "Subscription not found." }), {
+        status: 404, headers: corsHeaders
+      });
+    }
     const results = [];
-    for (const sub of subscriptions || []) {
+    for (const sub of diagnosticTargets) {
       try {
         const result = await webpush.sendNotification(sub.subscription, JSON.stringify({
           title: "Ativa Habitus — teste de notificação",
@@ -63,7 +77,7 @@ Deno.serve(async (req) => {
     return new Response(JSON.stringify({
       ok: true,
       mode: "diagnostic_test",
-      subscriptions_found: (subscriptions || []).length,
+      subscriptions_found: diagnosticTargets.length,
       results
     }), { headers: corsHeaders });
   }
