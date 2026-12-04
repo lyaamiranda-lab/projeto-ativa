@@ -64,6 +64,51 @@ if (existsSync("CNAME")) {
   if (domain !== "ativahabitus.com.br") errors.push(`CNAME inesperado: ${domain}`);
 }
 
+
+const securityFiles = [
+  "supabase/functions/delete-account/index.ts",
+  "supabase/migrations/20261112_protected_sync.sql",
+  "supabase/migrations/20261127_habit_push_notifications.sql",
+  "privacidade.html",
+  "excluir-conta.html",
+];
+for (const file of securityFiles) {
+  if (!existsSync(file)) errors.push(`Arquivo de segurança/documentação ausente: ${file}`);
+}
+
+if (existsSync("supabase/functions/delete-account/index.ts")) {
+  const deletion = readFileSync("supabase/functions/delete-account/index.ts", "utf8");
+  if (!deletion.includes('auth.getUser(token)')) errors.push("Exclusão de conta deve validar a sessão do usuário no Supabase Auth");
+  if (!deletion.includes('admin.auth.admin.deleteUser(userId)')) errors.push("Exclusão de conta não chama a remoção administrativa do usuário autenticado");
+  if (deletion.includes('SUPABASE_SERVICE_ROLE_KEY') && deletion.includes('localStorage')) errors.push("Possível exposição indevida de chave administrativa no código de cliente");
+}
+
+if (existsSync("supabase/migrations/20261127_habit_push_notifications.sql")) {
+  const pushSql = readFileSync("supabase/migrations/20261127_habit_push_notifications.sql", "utf8");
+  if (!pushSql.includes("enable row level security")) errors.push("Migração de notificações deve habilitar RLS");
+  if (!pushSql.includes("auth.uid() = user_id")) errors.push("Inscrições push devem ser limitadas ao próprio usuário");
+  if (!pushSql.includes("unique(subscription_id, habit_id, local_date)")) errors.push("Log push deve impedir notificações duplicadas no mesmo dia");
+}
+
+if (existsSync("supabase/migrations/20261112_protected_sync.sql")) {
+  const syncSql = readFileSync("supabase/migrations/20261112_protected_sync.sql", "utf8");
+  if (!syncSql.includes("security invoker")) errors.push("Função de sincronização deve operar com privilégios do invocador");
+  if (!syncSql.includes("auth.uid() is null")) errors.push("Função de sincronização deve exigir usuário autenticado");
+  if (!syncSql.includes("is not distinct from p_expected_updated_at")) errors.push("Sincronização protegida deve validar a versão esperada");
+}
+
+if (existsSync("privacidade.html")) {
+  const privacy = readFileSync("privacidade.html", "utf8");
+  if (!privacy.includes("lyakarla@hotmail.com")) errors.push("Política de privacidade sem contato de suporte");
+  if (!privacy.includes("excluir-conta.html") && !privacy.includes("Excluir minha conta")) errors.push("Política deve explicar como excluir a conta");
+}
+
+if (existsSync("excluir-conta.html")) {
+  const deletionPage = readFileSync("excluir-conta.html", "utf8");
+  if (!deletionPage.includes("mailto:lyakarla@hotmail.com")) errors.push("Página de exclusão sem contato alternativo de suporte");
+  if (!deletionPage.includes("Ajustes")) errors.push("Página de exclusão sem instruções no aplicativo");
+}
+
 if (errors.length) {
   console.error("Falha nas verificações PWA:");
   for (const error of errors) console.error(`- ${error}`);
