@@ -61,6 +61,7 @@ O manifesto atual declara ícones SVG. Para o pacote Android, preparar também a
 - [ ] Política de privacidade publicada e revisada.
 - [ ] Página externa de solicitação de exclusão publicada e acessível no domínio próprio.
 - [ ] Testar cadastro, login, recuperação de senha e sincronização em dois aparelhos.
+- [ ] Após o domínio próprio estar ativo, atualizar as URLs enviadas pelas Edge Functions de notificações: atualmente há referências ao caminho antigo `/projeto-ativa/`; devem apontar para a raiz `https://ativahabitus.com.br/`.
 - [ ] Testar notificações push e revogação da inscrição.
 - [ ] Testar backup, restauração e preservação de dados locais.
 - [ ] Testar modo offline, abertura após atualização e navegação para páginas de privacidade/exclusão.
