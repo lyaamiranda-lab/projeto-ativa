@@ -45,7 +45,7 @@ Deno.serve(async (req) => {
         const result = await webpush.sendNotification(sub.subscription, JSON.stringify({
           title: "Ativa Habitus — teste de notificação",
           body: "Se você recebeu esta mensagem, o envio remoto está funcionando! 🌿",
-          url: "/projeto-ativa/",
+          url: "./",
           tag: "ativa-habitus-push-diagnostic-" + Date.now()
         }));
         results.push({ subscription_id: sub.id, accepted_by_push_service: true, statusCode: result?.statusCode ?? 201 });
@@ -115,7 +115,7 @@ Deno.serve(async (req) => {
         await webpush.sendNotification(sub.subscription, JSON.stringify({
           title: "Está na hora de cuidar de você 🌿",
           body: String(habit.title).slice(0, 180),
-          url: "/projeto-ativa/",
+          url: "./",
           tag: "ativa-habitus-" + String(habit.id)
         }));
         sent++;
