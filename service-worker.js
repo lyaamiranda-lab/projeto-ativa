@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ativa-habitus-v113-icone-maskable';
+const CACHE_NAME = 'ativa-habitus-v114-exclusao-conta';
 const APP_FILES = [
   './',
   './index.html',
