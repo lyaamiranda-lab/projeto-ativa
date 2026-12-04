@@ -65,6 +65,8 @@ O manifesto atual declara ícones SVG. Foram gerados arquivos PNG a partir da ar
 - [x] Ajustado no código do service worker e da Edge Function de lembretes: os destinos de notificação agora são relativos ao escopo do app (`./`), funcionando tanto no endereço antigo quanto no domínio próprio.
 - [ ] Republicar a Edge Function `send-habit-reminders` no Supabase e testar o clique na notificação após a migração do domínio.
 - [ ] Testar notificações push e revogação da inscrição.
+- [x] Removido fallback de contato fictício `admin@example.com` da Edge Function; o assunto VAPID padrão agora usa o e-mail de suporte do projeto.
+- [ ] Executar os testes descritos em `ANDROID_QA_TEST_PLAN.md`.
 - [ ] Testar backup, restauração e preservação de dados locais.
 - [ ] Testar modo offline, abertura após atualização e navegação para páginas de privacidade/exclusão.
 - [ ] Preparar classificação indicativa, público-alvo, declaração de dados e ficha da loja na Play Console.
