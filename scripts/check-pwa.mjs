@@ -5,6 +5,7 @@ const required = [
   "index.html",
   "manifest.webmanifest",
   "service-worker.js",
+  "supabase/functions/send-habit-reminders/index.ts",
   "supabase-config.js",
   "privacidade.html",
   "excluir-conta.html",
@@ -36,6 +37,25 @@ if (manifest) {
       if (!icon.src) errors.push("Ícone sem src no manifesto");
       else if (!existsSync(icon.src.replace(/^\.\//, ""))) errors.push(`Ícone referenciado não encontrado: ${icon.src}`);
     }
+  }
+}
+
+
+if (existsSync("service-worker.js")) {
+  const worker = readFileSync("service-worker.js", "utf8");
+  if (worker.includes("/projeto-ativa/")) {
+    errors.push("Service worker ainda contém caminho absoluto da hospedagem antiga");
+  }
+  if (!worker.includes("payload.url || './'")) {
+    errors.push("Fallback de destino das notificações deve ser relativo ao escopo do app");
+  }
+}
+
+const reminderFunction = "supabase/functions/send-habit-reminders/index.ts";
+if (existsSync(reminderFunction)) {
+  const source = readFileSync(reminderFunction, "utf8");
+  if (source.includes('/projeto-ativa/')) {
+    errors.push("Edge Function de lembretes ainda contém caminho absoluto da hospedagem antiga");
   }
 }
 
