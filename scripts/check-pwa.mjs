@@ -76,6 +76,13 @@ for (const file of securityFiles) {
   if (!existsSync(file)) errors.push(`Arquivo de segurança/documentação ausente: ${file}`);
 }
 
+if (existsSync("supabase/functions/send-habit-reminders/index.ts")) {
+  const reminders = readFileSync("supabase/functions/send-habit-reminders/index.ts", "utf8");
+  if (!reminders.includes("diagnosticTargets") || !reminders.includes("requestBody?.subscription_id")) {
+    errors.push("Modo de teste push deve limitar o envio a uma inscrição explicitamente selecionada");
+  }
+}
+
 if (existsSync("supabase/functions/delete-account/index.ts")) {
   const deletion = readFileSync("supabase/functions/delete-account/index.ts", "utf8");
   if (!deletion.includes('auth.getUser(token)')) errors.push("Exclusão de conta deve validar a sessão do usuário no Supabase Auth");
