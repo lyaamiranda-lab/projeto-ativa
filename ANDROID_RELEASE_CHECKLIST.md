@@ -7,6 +7,9 @@ Documento de trabalho para a primeira publicação Android. Não contém chaves 
 - Domínio próprio registrado: https://ativahabitus.com.br (Registro.br mostra status Publicado; pagamento confirmado; validade de 04/12/2026 a 03/12/2027).
 - Arquivo `CNAME` criado na raiz do repositório com `ativahabitus.com.br`.
 - Guia de conexão do domínio: `DOMAIN_SETUP.md`.
+- Parâmetros TWA organizados em `ANDROID_TWA_CONFIGURATION.md`.
+- Conteúdo da ficha da loja revisado em `GOOGLE_PLAY_LISTING_DRAFT.md`.
+- Plano de QA ampliado com evidência do workflow automático em `ANDROID_QA_TEST_PLAN.md`.
 - PWA atualmente publicada em: https://lyaamiranda-lab.github.io/projeto-ativa/
 - Manifesto: `manifest.webmanifest`
 - Nome: Ativa Habitus
@@ -66,10 +69,13 @@ O manifesto atual declara ícones SVG. Foram gerados arquivos PNG a partir da ar
 - [ ] Republicar a Edge Function `send-habit-reminders` no Supabase e testar o clique na notificação após a migração do domínio.
 - [ ] Testar notificações push e revogação da inscrição.
 - [x] Removido fallback de contato fictício `admin@example.com` da Edge Function; o assunto VAPID padrão agora usa o e-mail de suporte do projeto.
-- [ ] Executar os testes descritos em `ANDROID_QA_TEST_PLAN.md`.
+- [x] Revisão estática inicial do código e ampliação dos testes automatizados do repositório.
+- [x] Workflow GitHub Actions `PWA quality checks` aprovado no commit `8bd2ea7bb7304779c8dfb4a09426fd3da4eb87e2` em 04/12/2026.
+- [ ] Executar os testes manuais descritos em `ANDROID_QA_TEST_PLAN.md` em aparelho/navegador e com conta descartável.
 - [ ] Testar backup, restauração e preservação de dados locais.
 - [ ] Testar modo offline, abertura após atualização e navegação para páginas de privacidade/exclusão.
-- [ ] Preparar classificação indicativa, público-alvo, declaração de dados e ficha da loja na Play Console.
+- [x] Preparar texto editorial da ficha da loja e orientações para capturas reais em `GOOGLE_PLAY_LISTING_DRAFT.md`.
+- [ ] Confirmar classificação indicativa, público-alvo, declaração de dados e ficha da loja na Play Console.
 - [ ] Para conta pessoal nova sujeita à regra de teste fechado, concluir o teste exigido pela Play Console antes de solicitar acesso à produção.
 
 ## Limitações importantes
