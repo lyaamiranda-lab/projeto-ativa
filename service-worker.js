@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ativa-habitus-v116-navegacao-cache';
+const CACHE_NAME = 'ativa-habitus-v117-dominio-portavel';
 const APP_FILES = [
   './',
   './index.html',
@@ -75,7 +75,7 @@ self.addEventListener('push', event => {
     icon: './icons/icon.svg',
     badge: './icons/icon.svg',
     tag: payload.tag || 'ativa-habitus-lembrete',
-    data: { url: payload.url || '/projeto-ativa/' },
+    data: { url: payload.url || './' },
     renotify: false
   };
   event.waitUntil(self.registration.showNotification(title, options));
