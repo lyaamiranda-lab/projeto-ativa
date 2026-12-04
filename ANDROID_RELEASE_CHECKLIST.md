@@ -11,6 +11,7 @@ Documento de trabalho para a primeira publicação Android. Não contém chaves 
 - Manifesto: `manifest.webmanifest`
 - Nome: Ativa Habitus
 - Nome curto: Ativa Hab.
+- Package ID escolhido: `br.com.ativahabitus.app` (verificar antes do primeiro envio)
 - Cor de tema: `#285b63`
 - Ícones vetoriais: `icons/icon.svg` e `icons/icon-maskable.svg`
 - Backend: Supabase; exclusão de conta implementada no código como Edge Function `delete-account`.
@@ -38,7 +39,7 @@ O manifesto atual declara ícones SVG. Foram gerados arquivos PNG a partir da ar
 
 ## Valores que precisam ser decididos antes de gerar o pacote
 
-1. **Application ID / Package ID:** escolher um identificador permanente e exclusivo, em formato de domínio invertido (exemplo apenas ilustrativo: `br.com.exemplo.ativahabitus`). Não publicar antes de confirmar, pois o identificador será a identidade do app na loja.
+1. **Application ID / Package ID:** proposta aceita para a primeira versão: `br.com.ativahabitus.app`. Este será o identificador permanente do app, sujeito à verificação de disponibilidade na Play Console antes da primeira publicação. Não alterar depois de publicar, pois ele identifica o aplicativo na loja.
 2. **Versão inicial:** sugestão de trabalho `1.0.0`, código de versão `1`.
 3. **Nome do desenvolvedor:** usar o nome que será exibido na ficha da loja, conforme a conta Play Console.
 
