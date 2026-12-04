@@ -4,7 +4,8 @@ Documento de trabalho para a primeira publicação Android. Não contém chaves 
 
 ## Estado conhecido
 
-- PWA publicada em HTTPS: https://lyaamiranda-lab.github.io/projeto-ativa/
+- Domínio próprio registrado pela usuária: https://ativahabitus.com.br (Registro.br mostra status Publicado; expiração 04/12/2027).
+- PWA atualmente publicada em: https://lyaamiranda-lab.github.io/projeto-ativa/
 - Manifesto: `manifest.webmanifest`
 - Nome: Ativa Habitus
 - Nome curto: Ativa Hab.
@@ -14,11 +15,17 @@ Documento de trabalho para a primeira publicação Android. Não contém chaves 
 - Ainda não existe pacote Android AAB no repositório.
 - Ainda não há `/.well-known/assetlinks.json`; isso é esperado até definir o identificador do pacote e as chaves de assinatura.
 
-## Atenção: domínio e Digital Asset Links
+## Domínio próprio e Digital Asset Links
 
-A URL atual é um GitHub Pages de projeto (`https://lyaamiranda-lab.github.io/projeto-ativa/`), ou seja, o aplicativo está em um caminho dentro do host `lyaamiranda-lab.github.io`. O arquivo Digital Asset Links precisa estar disponível na raiz do host em `https://lyaamiranda-lab.github.io/.well-known/assetlinks.json`, não dentro de `/projeto-ativa/`. Como esse host pode ser compartilhado com outros repositórios e não é um domínio próprio do projeto, não devemos presumir que seja possível publicar e manter esse arquivo na raiz com segurança.
+O domínio `ativahabitus.com.br` já foi registrado e aparece como Publicado no painel do Registro.br. Próximas etapas, ainda pendentes:
 
-**Caminho recomendado antes de gerar o TWA:** avaliar um domínio próprio para o Ativa Habitus e apontar o GitHub Pages para ele (ou escolher uma hospedagem que permita servir o diretório `.well-known` na raiz do domínio). Só depois disso configurar o PWABuilder e gerar o `assetlinks.json`. Não gerar um arquivo com package ID ou fingerprint fictícios.
+1. Configurar DNS no Registro.br para apontar o domínio ao GitHub Pages.
+2. Cadastrar `ativahabitus.com.br` como domínio personalizado nas configurações Pages do repositório `lyaamiranda-lab/projeto-ativa`.
+3. Confirmar HTTPS e que o app abre pelo domínio personalizado.
+4. Só então atualizar os endereços canônicos e referências internas do PWA, se necessário.
+5. Depois que o endereço estiver estável, criar `/.well-known/assetlinks.json` quando package ID e fingerprint do certificado Android forem conhecidos.
+
+O arquivo Digital Asset Links precisa estar disponível na raiz do host em `https://ativahabitus.com.br/.well-known/assetlinks.json`, não em uma subpasta do app. Não gerar um arquivo com package ID ou fingerprint fictícios.
 
 ## Ícones para empacotamento
 
@@ -42,9 +49,12 @@ O manifesto atual declara ícones SVG. Para o pacote Android, preparar também a
 
 ## Checklist de qualidade e políticas
 
+- [ ] DNS do domínio configurado para GitHub Pages.
+- [ ] Domínio personalizado cadastrado nas configurações Pages do GitHub.
+- [ ] HTTPS ativo e aplicativo acessível em https://ativahabitus.com.br.
 - [ ] Fluxo de exclusão de conta testado com conta secundária descartável; confirmar exclusão no Supabase Auth e cascatas de dados.
 - [ ] Política de privacidade publicada e revisada.
-- [ ] Página externa de solicitação de exclusão publicada e acessível.
+- [ ] Página externa de solicitação de exclusão publicada e acessível no domínio próprio.
 - [ ] Testar cadastro, login, recuperação de senha e sincronização em dois aparelhos.
 - [ ] Testar notificações push e revogação da inscrição.
 - [ ] Testar backup, restauração e preservação de dados locais.
