@@ -34,7 +34,7 @@ O arquivo Digital Asset Links precisa estar disponível na raiz do host em `http
 
 ## Ícones para empacotamento
 
-O manifesto atual declara ícones SVG. Para o pacote Android, preparar também arquivos PNG quadrados, preferencialmente 512×512 sem sombras, e uma versão maskable PNG com área segura. O PWABuilder recomenda PNG 512×512 para o ícone principal e PNG maskable para o campo de ícone adaptável.
+O manifesto atual declara ícones SVG. Foram gerados arquivos PNG a partir da arte vetorial existente: `icon-192.png`, `icon-512.png` e `icon-maskable-512.png`. Eles estão disponíveis como arquivos entregues nesta conversa, mas ainda não foram adicionados ao repositório. Antes do build, conferir visualmente em diferentes máscaras Android e incluir os PNGs no manifesto/fluxo de empacotamento conforme necessário. O ícone adaptável deve manter a arte dentro da área segura.
 
 ## Valores que precisam ser decididos antes de gerar o pacote
 
