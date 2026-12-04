@@ -1,7 +1,9 @@
-const CACHE_NAME = 'ativa-habitus-v115-politica-exclusao';
+const CACHE_NAME = 'ativa-habitus-v116-navegacao-cache';
 const APP_FILES = [
   './',
   './index.html',
+  './privacidade.html',
+  './excluir-conta.html',
   './supabase-config.js',
   './manifest.webmanifest',
   './icons/icon.svg',
@@ -27,17 +29,19 @@ self.addEventListener('fetch', event => {
   const isAppPage = event.request.mode === 'navigate' ||
     (sameOrigin && requestUrl.pathname.endsWith('/index.html'));
 
-  // A página principal tenta buscar a versão mais recente e usa a cópia
-  // armazenada quando o aparelho estiver sem conexão.
+  // Navegações tentam buscar a versão mais recente e guardam cada página
+  // em sua própria URL, sem sobrescrever o cache da tela principal.
   if (isAppPage) {
     event.respondWith(
       fetch(event.request).then(response => {
         if (response && response.ok) {
           const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put('./index.html', copy));
+          caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
         }
         return response;
-      }).catch(() => caches.match('./index.html'))
+      }).catch(async () => {
+        return (await caches.match(event.request)) || caches.match('./index.html');
+      })
     );
     return;
   }
