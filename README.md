@@ -19,8 +19,12 @@ Aplicativo pessoal para organizar hábitos, rotina, metas e evolução, com inte
 - Não use o aplicativo para armazenar dados médicos, financeiros sigilosos ou outras informações altamente sensíveis.
 
 ## Publicação
-O projeto está publicado pelo GitHub Pages em:
+Domínio próprio registrado para o projeto: **https://ativahabitus.com.br**. A configuração de DNS e a associação ao GitHub Pages ainda estão em andamento.
+
+Enquanto isso, a versão publicada continua disponível em:
 https://lyaamiranda-lab.github.io/projeto-ativa/
+
+O roteiro de configuração do domínio está em [DOMAIN_SETUP.md](DOMAIN_SETUP.md). O arquivo `CNAME` já foi criado na raiz do repositório; ainda é necessário concluir DNS e cadastrar o domínio em Settings → Pages no GitHub.
 
 Para atualizar, envie os arquivos modificados ao repositório. O service worker usa um nome de cache versionado; se uma atualização não aparecer imediatamente, feche e abra o aplicativo novamente ou atualize a página.
 
@@ -63,7 +67,6 @@ Foi preparado o script `supabase/migrations/20261112_protected_sync.sql`, que cr
 4. Só depois de confirmar a execução, a integração do aplicativo poderá passar a usar a gravação protegida.
 
 O script não apaga os dados existentes. Ele depende da tabela `public.user_app_data`, da coluna `updated_at` do tipo `timestamptz` e das políticas RLS de acesso do próprio usuário.
-
 
 ## Lembretes em segundo plano (configuração ainda necessária)
 
