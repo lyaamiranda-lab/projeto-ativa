@@ -1,0 +1,79 @@
+# Ativa Habitus — plano de testes antes da Google Play
+
+Este plano é para execução antes do primeiro lançamento. Os testes marcados como pendentes precisam ser realizados em navegador/aparelho e, quando indicado, com conta descartável. Não considerar a funcionalidade aprovada apenas porque existe código para ela.
+
+## A. Instalação e navegação PWA
+
+- [ ] Abrir a URL de produção por HTTPS.
+- [ ] Conferir nome, ícone, cores e tela inicial ao instalar.
+- [ ] Abrir o app instalado e confirmar modo standalone, sem barra do navegador (no Android/TWA).
+- [ ] Testar voltar/avançar, recarregar e abrir links internos.
+- [ ] Confirmar que páginas de privacidade e exclusão abrem corretamente.
+- [ ] Testar atualização após nova versão e confirmar que não fica preso em cache antigo.
+
+## B. Dados locais e hábitos
+
+- [ ] Criar, editar, desativar e excluir um hábito.
+- [ ] Marcar e desmarcar conclusão em dias diferentes.
+- [ ] Navegar para dias anteriores e futuros e confirmar que as marcações permanecem corretas.
+- [ ] Fechar e reabrir o app e confirmar persistência local.
+- [ ] Testar exportação e restauração de backup com cópia de teste.
+- [ ] Conferir diário, calendário e evolução com dados de teste.
+
+## C. Conta e sincronização
+
+Executar somente com uma conta secundária descartável, nunca com a conta pessoal principal.
+
+- [ ] Criar conta e confirmar e-mail, se a confirmação estiver habilitada.
+- [ ] Entrar e sair.
+- [ ] Recuperar senha e abrir o link no mesmo domínio final.
+- [ ] Criar registros no aparelho A e confirmar sincronização no aparelho B.
+- [ ] Alterar dados em ambos os aparelhos e observar resolução de conflitos.
+- [ ] Confirmar que sair da conta não apaga os dados locais que devem ser preservados.
+- [ ] Excluir a conta de teste e confirmar que Auth, dados sincronizados e inscrições push relacionadas foram removidos.
+
+## D. Notificações
+
+- [ ] Ativar permissão de notificações em Android/Chrome.
+- [ ] Criar lembrete para horário de teste e confirmar entrega com o app fechado.
+- [ ] Tocar na notificação e confirmar abertura do aplicativo no domínio correto.
+- [ ] Confirmar que um hábito concluído não dispara lembrete duplicado.
+- [ ] Desativar lembretes e revogar permissão; confirmar comportamento esperado.
+- [ ] Republicar a Edge Function atualizada no Supabase antes do teste final.
+- [ ] Confirmar que os segredos VAPID e HABIT_PUSH_CRON_SECRET estão configurados e não aparecem no cliente.
+
+## E. Offline, atualização e recuperação
+
+- [ ] Abrir o app uma vez online e depois testar navegação offline.
+- [ ] Confirmar mensagem/limitação adequada para funções que exigem conexão.
+- [ ] Restaurar conexão e confirmar sincronização sem perda de dados.
+- [ ] Atualizar o service worker e confirmar substituição do cache anterior.
+- [ ] Testar falha temporária de rede durante gravação e recuperação.
+
+## F. Privacidade e loja
+
+- [ ] Política de privacidade acessível sem login.
+- [ ] Página de exclusão de conta acessível sem login.
+- [ ] Confirmar que a política descreve os dados e serviços reais, retenção, compartilhamento e direitos do usuário.
+- [ ] Completar Segurança dos dados na Play Console com base na implementação real.
+- [ ] Definir público-alvo e classificação indicativa com informações verdadeiras.
+- [ ] Preparar capturas de tela reais em Android, sem dados pessoais.
+- [ ] Revisar título, descrição curta e descrição completa da ficha da loja.
+- [ ] Conferir se o Package ID escolhido está disponível antes do primeiro envio.
+
+## G. TWA / assinatura / release
+
+- [ ] Domínio final com HTTPS estável.
+- [ ] Manifesto e ícones PNG acessíveis por HTTPS.
+- [ ] Gerar TWA com Package ID `br.com.ativahabitus.app`.
+- [ ] Confirmar target SDK vigente na data do build.
+- [ ] Guardar keystore e senhas fora do GitHub, com cópia segura.
+- [ ] Instalar e testar APK em aparelho Android físico.
+- [ ] Configurar Digital Asset Links com SHA-256 do certificado de assinatura correto.
+- [ ] Validar que o app abre como TWA verificada.
+- [ ] Gerar AAB assinado e conferir versão/código.
+- [ ] Concluir teste fechado caso a Play Console exija para a conta.
+
+## Critério de aprovação
+
+O primeiro lançamento só deve ser enviado quando os fluxos críticos (instalação, persistência, login/sincronização, exclusão de conta, notificações, política de privacidade e TWA verificada) tiverem sido testados com resultado documentado. Nunca usar dados pessoais reais em testes destrutivos.
