@@ -10,31 +10,28 @@ Hospedagem atual: GitHub Pages — `lyaamiranda-lab.github.io/projeto-ativa/`
 - [x] Pagamento de R$ 40,00 confirmado por e-mail.
 - [x] Arquivo `CNAME` criado na raiz do repositório com `ativahabitus.com.br`.
 - [ ] Zona DNS do Registro.br liberada (painel informou “Domínio em transição”).
-- [ ] Criar os quatro registros A para o domínio raiz.
-- [ ] Criar o registro CNAME para `www`.
+- [ ] Criar quatro registros A para o domínio raiz.
+- [ ] Criar CNAME para `www`.
 - [ ] Confirmar propagação DNS.
-- [ ] Cadastrar o domínio personalizado nas configurações GitHub Pages.
-- [ ] Aguardar emissão do certificado HTTPS e habilitar “Enforce HTTPS”.
-- [ ] Testar domínio raiz, www, manifest, service worker, política de privacidade e exclusão de conta.
-- [ ] Atualizar referências absolutas/canônicas, se houver, somente após os testes.
+- [ ] Cadastrar o domínio em Settings → Pages no GitHub.
+- [ ] Aguardar o certificado HTTPS e habilitar Enforce HTTPS.
+- [ ] Testar app, manifesto, service worker, política de privacidade e exclusão de conta no novo domínio.
 
-## Registros DNS esperados para GitHub Pages
+## DNS para GitHub Pages
 
-Quando o Registro.br liberar a edição da zona, configurar:
+Quando a zona DNS estiver liberada, configurar:
 
 | Tipo | Nome/Host | Destino |
 |---|---|---|
-| A | raiz do domínio (campo Nome vazio, se o painel usar vazio para o domínio raiz) | `185.199.108.153` |
+| A | raiz do domínio (nome vazio, se o painel representar assim) | `185.199.108.153` |
 | A | raiz do domínio | `185.199.109.153` |
 | A | raiz do domínio | `185.199.110.153` |
 | A | raiz do domínio | `185.199.111.153` |
 | CNAME | `www` | `lyaamiranda-lab.github.io` |
 
-A interface do Registro.br pode representar o domínio raiz com o campo Nome em branco. Não digitar `@` ou `*` se o painel não aceitar esses caracteres. Não remover registros existentes sem antes conferir se são necessários para algum serviço já utilizado.
+O Registro.br pode representar o domínio raiz com o campo Nome em branco. Não digite `@` ou `*` se a interface não aceitar esses caracteres. Não remova registros existentes sem verificar se são usados por algum serviço. Não configure MX: não há solicitação de e-mail no domínio.
 
-Não configurar MX nem servidor de e-mail: não há solicitação para criar e-mail no domínio.
-
-## Configuração no GitHub
+## GitHub Pages
 
 No repositório `lyaamiranda-lab/projeto-ativa`:
 
@@ -42,13 +39,12 @@ No repositório `lyaamiranda-lab/projeto-ativa`:
 2. Em Custom domain, informar `ativahabitus.com.br`.
 3. Salvar e aguardar a verificação DNS.
 4. Quando o certificado estiver pronto, habilitar Enforce HTTPS.
-5. Confirmar que `https://ativahabitus.com.br` abre o aplicativo e que `https://www.ativahabitus.com.br` resolve conforme esperado.
+5. Confirmar `https://ativahabitus.com.br/` e `https://www.ativahabitus.com.br/`.
 
-O arquivo `CNAME` já foi adicionado à raiz do repositório. O arquivo não substitui os registros DNS nem a configuração Custom domain em Settings → Pages.
+O arquivo `CNAME` já está na raiz do repositório, mas não substitui os registros DNS nem a configuração Custom domain.
 
-## Cuidados
+## Cuidados para Android
 
-- Não trocar os servidores DNS do Registro.br.
-- Não usar redirecionamento HTTP na tela simplificada; o objetivo é apontar o domínio ao GitHub Pages.
-- Não publicar `assetlinks.json` antes de definir o Application ID Android e obter a fingerprint SHA-256 do certificado de assinatura de produção.
-- O caminho de Digital Asset Links deverá ser `https://ativahabitus.com.br/.well-known/assetlinks.json`.
+Não publicar `assetlinks.json` antes de definir o Application ID e obter a fingerprint SHA-256 do certificado de assinatura de produção. O endereço final será `https://ativahabitus.com.br/.well-known/assetlinks.json`.
+
+Não remova o endereço antigo do GitHub Pages até confirmar o domínio novo, o HTTPS e os principais recursos.
