@@ -24,6 +24,14 @@ https://lyaamiranda-lab.github.io/projeto-ativa/
 
 Para atualizar, envie os arquivos modificados ao repositório. O service worker usa um nome de cache versionado; se uma atualização não aparecer imediatamente, feche e abra o aplicativo novamente ou atualize a página.
 
+## Exclusão de conta e dados
+
+O aplicativo oferece a opção **Ajustes → Conta e sincronização → Excluir minha conta e meus dados**. A função de backend está em `supabase/functions/delete-account/index.ts` e deve ser publicada como Edge Function `delete-account`, com a verificação JWT legada desativada porque a própria função valida o token da sessão com `auth.getUser(token)`. A chave `SUPABASE_SERVICE_ROLE_KEY` é usada somente no ambiente seguro da Edge Function; nunca a coloque no navegador.
+
+A exclusão da identidade no Supabase Auth aciona as regras `ON DELETE CASCADE` verificadas para `user_app_data` e `push_subscriptions`; os registros de envio vinculados às inscrições também são removidos em cascata. Backups exportados e dados locais do navegador/dispositivo precisam ser apagados separadamente. A página pública `excluir-conta.html` documenta o procedimento e oferece contato alternativo de suporte.
+
+**Antes de considerar a funcionalidade validada em produção**, testar o fluxo completo com uma conta secundária descartável: confirmar exclusão autenticada, verificar que a identidade Auth e os registros relacionados foram removidos e confirmar que a interface limpa os dados locais e encerra a sessão. Não usar a conta principal como conta de teste.
+
 ## Testes finais recomendados
 Antes de depender exclusivamente do aplicativo, confira em seus aparelhos:
 1. Criar e concluir hábitos, atividades da rotina e metas.
