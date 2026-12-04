@@ -1,10 +1,11 @@
-const CACHE_NAME = 'ativa-habitus-v112-clique-notificacao';
+const CACHE_NAME = 'ativa-habitus-v113-icone-maskable';
 const APP_FILES = [
   './',
   './index.html',
   './supabase-config.js',
   './manifest.webmanifest',
-  './icons/icon.svg'
+  './icons/icon.svg',
+  './icons/icon-maskable.svg'
 ];
 
 self.addEventListener('install', event => {
