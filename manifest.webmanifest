@@ -1,7 +1,7 @@
 {
   "id": "./",
   "name": "Ativa Habitus",
-  "short_name": "Ativa Habitus",
+  "short_name": "Ativa Hab.",
   "description": "Pequenos passos para cuidar do corpo, mente, fé, lar e família.",
   "lang": "pt-BR",
   "start_url": "./",
@@ -11,6 +11,11 @@
   "background_color": "#f6f5ef",
   "theme_color": "#285b63",
   "icons": [
-    { "src": "./icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
   ]
 }
