@@ -61,7 +61,8 @@ O manifesto atual declara ícones SVG. Foram gerados arquivos PNG a partir da ar
 - [ ] Política de privacidade publicada e revisada.
 - [ ] Página externa de solicitação de exclusão publicada e acessível no domínio próprio.
 - [ ] Testar cadastro, login, recuperação de senha e sincronização em dois aparelhos.
-- [ ] Após o domínio próprio estar ativo, atualizar as URLs enviadas pelas Edge Functions de notificações: atualmente há referências ao caminho antigo `/projeto-ativa/`; devem apontar para a raiz `https://ativahabitus.com.br/`.
+- [x] Ajustado no código do service worker e da Edge Function de lembretes: os destinos de notificação agora são relativos ao escopo do app (`./`), funcionando tanto no endereço antigo quanto no domínio próprio.
+- [ ] Republicar a Edge Function `send-habit-reminders` no Supabase e testar o clique na notificação após a migração do domínio.
 - [ ] Testar notificações push e revogação da inscrição.
 - [ ] Testar backup, restauração e preservação de dados locais.
 - [ ] Testar modo offline, abertura após atualização e navegação para páginas de privacidade/exclusão.
