@@ -77,3 +77,39 @@ Executar somente com uma conta secundária descartável, nunca com a conta pesso
 ## Critério de aprovação
 
 O primeiro lançamento só deve ser enviado quando os fluxos críticos (instalação, persistência, login/sincronização, exclusão de conta, notificações, política de privacidade e TWA verificada) tiverem sido testados com resultado documentado. Nunca usar dados pessoais reais em testes destrutivos.
+
+
+## H. Verificações automatizadas do repositório
+
+- [x] JSON do manifesto válido e identidade principal conferida.
+- [x] Arquivos essenciais e ícones declarados conferidos.
+- [x] CNAME conferido contra o domínio planejado.
+- [x] Service worker sem o caminho antigo absoluto e com destino relativo para notificações.
+- [x] Edge Function de lembretes sem caminho absoluto antigo.
+- [x] Verificações estáticas da validação de sessão e exclusão da conta.
+- [x] Verificações estáticas de RLS, isolamento por usuário e prevenção de push duplicado.
+- [x] Verificações estáticas da função de sincronização protegida.
+- [x] Verificação de possíveis segredos administrativos em arquivos públicos do cliente.
+- [x] Verificação de contato e instruções nas páginas de privacidade e exclusão.
+- [x] GitHub Actions executou o workflow "PWA quality checks" no commit `8bd2ea7bb7304779c8dfb4a09426fd3da4eb87e2`; job `validate-pwa` concluído com sucesso em 04/12/2026.
+
+**Limite:** os itens acima são verificações estáticas do repositório. Não substituem teste de navegador, teste real do Supabase, teste em aparelho Android nem auditoria independente de segurança.
+
+## I. Revisão manual de código — observações
+
+- O HTML carrega a biblioteca oficial do cliente Supabase por CDN e o arquivo local de configuração pública.
+- Na revisão estática do HTML, não foram encontradas referências a analytics, câmera, microfone ou geolocalização. Isso não é prova de ausência de processamento em bibliotecas ou serviços externos.
+- O app usa `localStorage` para persistência local e faz sincronização remota quando há sessão.
+- O código possui função de escape de caracteres HTML para conteúdo dinâmico. Ainda assim, qualquer mudança que introduza novos campos renderizados por HTML deve manter escape/validação e ser revisada.
+- A função de exclusão valida o token da sessão com Supabase Auth antes de excluir o próprio usuário autenticado.
+- A migração de notificações habilita RLS e restringe operações do usuário ao próprio `user_id`; o log de envios não recebe política para usuários finais.
+- O envio remoto depende de segredos configurados no ambiente Supabase e de agendamento externo; o código no GitHub, por si só, não ativa o serviço.
+
+## J. Itens que continuam sem aprovação
+
+- [ ] Testes funcionais em Android real.
+- [ ] Testes de conta descartável, sincronização em dois aparelhos e exclusão ponta a ponta.
+- [ ] Testes de notificação push com o servidor efetivamente implantado.
+- [ ] Validação de domínio, HTTPS e Digital Asset Links.
+- [ ] Validação final da ficha e Segurança dos dados na Play Console.
+- [ ] Build assinado APK/AAB e teste de instalação.
