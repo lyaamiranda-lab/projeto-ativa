@@ -19,12 +19,12 @@ Aplicativo pessoal para organizar hábitos, rotina, metas e evolução, com inte
 - Não use o aplicativo para armazenar dados médicos, financeiros sigilosos ou outras informações altamente sensíveis.
 
 ## Publicação
-Domínio próprio registrado para o projeto: **https://ativahabitus.com.br**. A configuração de DNS e a associação ao GitHub Pages ainda estão em andamento.
+Domínio próprio de produção: **https://ativahabitus.com.br/**. DNS validado pelo GitHub Pages, certificado HTTPS emitido e conexão segura confirmada no Chrome em 07/12/2026.
 
-Enquanto isso, a versão publicada continua disponível em:
+O endereço antigo do GitHub Pages permanece disponível durante a transição:
 https://lyaamiranda-lab.github.io/projeto-ativa/
 
-O roteiro de configuração do domínio está em [DOMAIN_SETUP.md](DOMAIN_SETUP.md). O arquivo `CNAME` já foi criado na raiz do repositório; ainda é necessário concluir DNS e cadastrar o domínio em Settings → Pages no GitHub.
+O roteiro de configuração do domínio está em [DOMAIN_SETUP.md](DOMAIN_SETUP.md). O arquivo `CNAME` está na raiz do repositório e o domínio personalizado está cadastrado em Settings → Pages. A validação dos fluxos de autenticação e das páginas públicas no domínio final continua no checklist Android.
 
 Para atualizar, envie os arquivos modificados ao repositório. O service worker usa um nome de cache versionado; se uma atualização não aparecer imediatamente, feche e abra o aplicativo novamente ou atualize a página.
 
