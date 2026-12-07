@@ -4,13 +4,13 @@ Documento de trabalho para a primeira publicação Android. Não contém chaves 
 
 ## Estado conhecido
 
-- Domínio próprio registrado: https://ativahabitus.com.br (Registro.br mostra status Publicado; pagamento confirmado; validade de 04/12/2026 a 03/12/2027).
+- Domínio próprio: https://ativahabitus.com.br, DNS validado pelo GitHub Pages e HTTPS confirmado no Chrome em 07/12/2026.
 - Arquivo `CNAME` criado na raiz do repositório com `ativahabitus.com.br`.
 - Guia de conexão do domínio: `DOMAIN_SETUP.md`.
 - Parâmetros TWA organizados em `ANDROID_TWA_CONFIGURATION.md`.
 - Conteúdo da ficha da loja revisado em `GOOGLE_PLAY_LISTING_DRAFT.md`.
 - Plano de QA ampliado com evidência do workflow automático em `ANDROID_QA_TEST_PLAN.md`.
-- PWA atualmente publicada em: https://lyaamiranda-lab.github.io/projeto-ativa/
+- PWA publicada no domínio próprio: https://ativahabitus.com.br/ (endereço antigo do GitHub Pages mantido durante a transição).
 - Manifesto: `manifest.webmanifest`
 - Nome: Ativa Habitus
 - Nome curto: Ativa Hab.
@@ -23,16 +23,16 @@ Documento de trabalho para a primeira publicação Android. Não contém chaves 
 
 ## Domínio próprio e Digital Asset Links
 
-O domínio `ativahabitus.com.br` já foi registrado e aparece como Publicado no painel do Registro.br. O pagamento de R$ 40,00 foi confirmado por e-mail. A zona DNS ainda estava em transição na última captura de tela.
+O domínio `ativahabitus.com.br` está configurado no Registro.br e no GitHub Pages. Os quatro registros A e o CNAME `www` foram cadastrados; o GitHub informou `DNS check successful`, emitiu o certificado e o Chrome confirmou `A conexão é segura` em 07/12/2026.
 
 Próximas etapas, ainda pendentes:
 
-1. Aguardar o Registro.br liberar a edição da zona DNS.
-2. Configurar DNS no Registro.br para apontar o domínio ao GitHub Pages (ver `DOMAIN_SETUP.md`).
-3. Cadastrar `ativahabitus.com.br` como domínio personalizado nas configurações Pages do repositório `lyaamiranda-lab/projeto-ativa`.
-4. Confirmar HTTPS e que o app abre pelo domínio personalizado.
-5. Só então atualizar os endereços canônicos e referências internas do PWA, se necessário.
-6. Depois que o endereço estiver estável, criar `/.well-known/assetlinks.json` quando package ID e fingerprint do certificado Android forem conhecidos.
+1. [x] Configurar os quatro registros A e CNAME no Registro.br.
+2. [x] Cadastrar `ativahabitus.com.br` como domínio personalizado nas configurações Pages.
+3. [x] Confirmar DNS e HTTPS; Chrome confirmou conexão segura.
+4. [ ] Testar `www`, manifesto, service worker, privacidade e exclusão no domínio final.
+5. [ ] Atualizar URL Site/Redirects no Supabase conforme `SUPABASE_DOMAIN_MIGRATION.md`.
+6. [ ] Depois do build e da assinatura Android, criar `/.well-known/assetlinks.json` com a fingerprint real.
 
 O arquivo Digital Asset Links precisa estar disponível na raiz do host em `https://ativahabitus.com.br/.well-known/assetlinks.json`, não em uma subpasta do app. Não gerar um arquivo com package ID ou fingerprint fictícios.
 
@@ -58,9 +58,11 @@ O manifesto atual declara ícones SVG. Foram gerados arquivos PNG a partir da ar
 
 ## Checklist de qualidade e políticas
 
-- [ ] Zona DNS liberada e registros configurados para GitHub Pages.
-- [ ] Domínio personalizado cadastrado nas configurações Pages do GitHub.
-- [ ] HTTPS ativo e aplicativo acessível em https://ativahabitus.com.br.
+- [x] Zona DNS configurada e validada pelo GitHub Pages.
+- [x] Domínio personalizado cadastrado nas configurações Pages do GitHub.
+- [x] HTTPS ativo e conexão segura confirmada em https://ativahabitus.com.br.
+- [ ] Validar www, manifesto, service worker, privacidade e exclusão no domínio próprio.
+- [ ] Atualizar Site URL e Redirect URLs do Supabase conforme `SUPABASE_DOMAIN_MIGRATION.md`.
 - [ ] Fluxo de exclusão de conta testado com conta secundária descartável; confirmar exclusão no Supabase Auth e cascatas de dados.
 - [ ] Política de privacidade publicada e revisada.
 - [ ] Página externa de solicitação de exclusão publicada e acessível no domínio próprio.
