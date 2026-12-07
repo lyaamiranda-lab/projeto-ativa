@@ -75,7 +75,7 @@ if (manifestEntry?.response.ok) {
       }
     }
     if (required.size) throw new Error(`ícones PNG obrigatórios ausentes: ${[...required].join(", ")}`);
-    if (!manifest.icons.some((icon) => icon.purpose?.split(/\\s+/).includes("maskable") && icon.type === "image/png")) {
+    if (!manifest.icons.some((icon) => icon.purpose?.split(/\s+/).includes("maskable") && icon.type === "image/png")) {
       throw new Error("ícone PNG maskable ausente");
     }
     console.log("PASS manifesto: JSON, identidade, escopo, standalone e ícones públicos válidos");
