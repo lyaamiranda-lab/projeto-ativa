@@ -52,7 +52,7 @@ if (existsSync("service-worker.js")) {
   if (!worker.includes("payload.url || './'")) {
     errors.push("Fallback de destino das notificações deve ser relativo ao escopo do app");
   }
-  if (!worker.includes("./icons/icon-192.png") || !worker.includes("icon: './icons/icon-192.png'")) {
+  if (!worker.includes("  './icons/icon-192.png',") || !worker.includes("icon: './icons/icon-192.png'")) {
     errors.push("Service worker deve usar o ícone PNG para notificações e incluí-lo no cache offline");
   }
 }
