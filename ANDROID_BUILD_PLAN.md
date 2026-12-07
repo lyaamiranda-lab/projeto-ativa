@@ -17,20 +17,20 @@
 
 ## Por que o projeto Android ainda não foi gerado
 
-O domínio definitivo já está configurado no GitHub Pages e o Chrome confirmou conexão HTTPS segura em 07/12/2026. Os ícones PNG Android foram gerados automaticamente a partir da arte SVG aprovada, versionados no repositório e declarados no manifesto. A geração da TWA ainda depende de validar os arquivos públicos no domínio final, concluir a conferência visual dos ícones e executar o empacotamento/assinatura Android.
+O domínio definitivo já está configurado no GitHub Pages e o Chrome confirmou conexão HTTPS segura em 07/12/2026. Os ícones PNG Android foram gerados automaticamente a partir da arte SVG aprovada, versionados no repositório e declarados no manifesto. Os três ícones PNG já estão versionados em `icons/` e declarados no manifesto. A pré-checagem Android e a qualidade do PWA passaram no commit `cf47a99`. A conferência visual local do ícone maskable também foi realizada. A validação pública dos arquivos no domínio e a geração/assinatura do pacote Android continuam pendentes.
 
 ## Etapas de geração
 
 1. Confirmar que `https://ativahabitus.com.br/` abre o PWA.
 2. Confirmar que `https://ativahabitus.com.br/manifest.webmanifest` responde corretamente.
 3. [x] Gerar e versionar ícones PNG 192×192 e 512×512, incluindo a versão maskable, e declará-los no manifesto.\n4. Validar visualmente os ícones no domínio HTTPS e em diferentes máscaras Android.
-5. Abrir PWABuilder, informar a URL final do PWA e selecionar Android / Trusted Web Activity.
-6. Conferir os valores de host, start URL, package ID, nome, versão e cores listados acima.
-7. Gerar o projeto/pacote e guardar o keystore em local seguro, fora do GitHub.
-8. Testar o APK em aparelho Android antes de enviar o AAB.
-9. Obter da Play Console a fingerprint SHA-256 do certificado de assinatura do app.
-10. Publicar `/.well-known/assetlinks.json` com package ID e fingerprint corretos.
-11. Validar a TWA sem barra do navegador e então enviar o AAB à Play Console.
+6. Abrir PWABuilder, informar a URL final do PWA e selecionar Android / Trusted Web Activity.
+7. Conferir os valores de host, start URL, package ID, nome, versão e cores listados acima.
+8. Gerar o projeto/pacote e guardar o keystore em local seguro, fora do GitHub.
+9. Testar o APK em aparelho Android antes de enviar o AAB.
+10. Obter da Play Console a fingerprint SHA-256 do certificado de assinatura do app.
+11. Publicar `/.well-known/assetlinks.json` com package ID e fingerprint corretos.
+12. Validar a TWA sem barra do navegador e então enviar o AAB à Play Console.
 
 ## Regras de segurança
 
