@@ -1,6 +1,6 @@
 # Ativa Habitus — parâmetros de empacotamento TWA
 
-Este documento reúne os valores definidos para preencher o PWABuilder/Bubblewrap. O domínio personalizado e HTTPS foram confirmados pela usuária em 07/12/2026. Os ícones PNG Android já estão versionados no repositório e declarados no manifesto. Este documento ainda não é um projeto Android compilável e não representa um AAB gerado.
+Este documento reúne os valores definidos para preencher o PWABuilder/Bubblewrap. O domínio personalizado e HTTPS foram confirmados pela usuária em 07/12/2026. Os ícones PNG Android já estão versionados no repositório e declarados no manifesto. O workflow PWA quality checks passou na execução 48 em 07/12/2026. Este documento ainda não é um projeto Android compilável e não representa um AAB gerado.
 
 ## Valores do aplicativo
 
@@ -35,7 +35,7 @@ Este documento reúne os valores definidos para preencher o PWABuilder/Bubblewra
 2. Selecionar Android / Trusted Web Activity.
 3. Conferir host, start URL e manifesto detectados.
 4. Preencher os valores da tabela acima.
-5. Gerar o projeto Android e revisar o `applicationId`, `versionName`, `versionCode`, `targetSdkVersion` e permissões.
+5. Gerar o projeto Android e revisar o `applicationId`, `versionName`, `versionCode`, `targetSdkVersion` (36 ou superior, obrigatório para novos apps) e permissões.
 6. Gerar/guardar a chave de upload em local seguro, fora do GitHub.
 7. Gerar APK para teste e AAB assinado para a Play Console.
 8. Ativar Play App Signing se aplicável e registrar a fingerprint SHA-256 do certificado de assinatura do app.
@@ -51,12 +51,7 @@ Este documento reúne os valores definidos para preencher o PWABuilder/Bubblewra
 
 ## Ícones
 
-Os arquivos PNG de trabalho foram entregues separadamente nesta conversa:
-- `icon-192.png`
-- `icon-512.png`
-- `icon-maskable-512.png`
-
-Eles precisam ser conferidos visualmente em máscaras Android e adicionados ao repositório/manifesto antes do build final. O manifesto atualmente publicado declara SVG; não presumir que o pacote Android final já está pronto.
+Os arquivos PNG `icon-192.png`, `icon-512.png` e `icon-maskable-512.png` já estão versionados no repositório e declarados no manifesto. Ainda é necessário conferir visualmente as máscaras Android antes do build final.
 
 ## Saída esperada
 
