@@ -17,7 +17,7 @@
 
 ## Estado atual
 
-O domínio definitivo está configurado no GitHub Pages e o Chrome confirmou conexão HTTPS segura em 07/12/2026. Os ícones PNG Android foram gerados automaticamente a partir da arte SVG aprovada, versionados no repositório e declarados no manifesto. A pré-checagem Android e a qualidade do PWA passaram no commit `4a0d696`. A validação automatizada pública dos endpoints e dos arquivos de ícone está configurada; a geração e assinatura do pacote Android continuam pendentes.
+O domínio definitivo está configurado no GitHub Pages e o Chrome confirmou conexão HTTPS segura em 07/12/2026. Os ícones PNG Android foram gerados automaticamente a partir da arte SVG aprovada, versionados no repositório e declarados no manifesto. A qualidade do PWA passou no commit `58d41ef` (execução GitHub Actions 48, 07/12/2026). A usuária confirmou que os lembretes push funcionam mesmo com o app fechado. A geração e assinatura do pacote Android continuam pendentes.
 
 ## Etapas de geração
 
