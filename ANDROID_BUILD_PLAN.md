@@ -17,7 +17,7 @@
 
 ## Por que o projeto Android ainda não foi gerado
 
-O host definitivo ainda não está configurado no DNS e no GitHub Pages. O PWABuilder deve ler o manifesto público e os ícones por HTTPS no host final. Gerar agora com o endereço antigo de projeto GitHub Pages pode produzir configuração de host e start URL inadequada para a TWA final.
+O domínio definitivo já está configurado no GitHub Pages e o Chrome confirmou conexão HTTPS segura em 07/12/2026. A geração da TWA ainda depende de validar o manifesto/arquivos públicos no domínio final e integrar os ícones PNG Android ao manifesto.
 
 ## Etapas de geração
 
