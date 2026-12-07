@@ -2,6 +2,10 @@ name: Production smoke test
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - "scripts/check-production.mjs"
+      - ".github/workflows/production-smoke.yml"
   schedule:
     - cron: "23 9 * * 1"
 
