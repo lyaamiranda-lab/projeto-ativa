@@ -38,7 +38,7 @@ O arquivo Digital Asset Links precisa estar disponível na raiz do host em `http
 
 ## Ícones para empacotamento
 
-O manifesto atual declara ícones SVG. Foram gerados arquivos PNG a partir da arte vetorial existente: `icon-192.png`, `icon-512.png` e `icon-maskable-512.png`. Eles estão disponíveis como arquivos entregues nesta conversa, mas ainda não foram adicionados ao repositório. Antes do build, conferir visualmente em diferentes máscaras Android e incluir os PNGs no manifesto/fluxo de empacotamento conforme necessário. O ícone adaptável deve manter a arte dentro da área segura.
+Os arquivos PNG `icon-192.png`, `icon-512.png` e `icon-maskable-512.png` agora são gerados automaticamente a partir da arte SVG aprovada e estão versionados no repositório. O manifesto declara os três PNGs, mantendo os SVGs como alternativas. Antes do build final, conferir visualmente em diferentes máscaras Android; o ícone adaptável deve manter a arte dentro da área segura.
 
 ## Valores que precisam ser decididos antes de gerar o pacote
 
@@ -62,7 +62,7 @@ O manifesto atual declara ícones SVG. Foram gerados arquivos PNG a partir da ar
 - [x] Domínio personalizado cadastrado nas configurações Pages do GitHub.
 - [x] HTTPS ativo e conexão segura confirmada em https://ativahabitus.com.br.
 - [x] Validar abertura de `www` com conexão segura (confirmação da usuária).
-- [ ] Validar manifesto, service worker, privacidade e exclusão no domínio próprio.
+- [ ] Validar manifesto, service worker, privacidade e exclusão no domínio próprio após a última implantação com os PNGs.
 - [x] Atualizar Site URL e Redirect URLs do Supabase para o domínio próprio; a usuária confirmou login e dados carregados no novo domínio.
 - [ ] Fluxo de exclusão de conta testado com conta secundária descartável; confirmar exclusão no Supabase Auth e cascatas de dados.
 - [ ] Política de privacidade publicada e revisada.
@@ -75,7 +75,7 @@ O manifesto atual declara ícones SVG. Foram gerados arquivos PNG a partir da ar
 - [x] Removido fallback de contato fictício `admin@example.com` da Edge Function; o assunto VAPID padrão agora usa o e-mail de suporte do projeto.
 - [x] Revisão estática inicial do código e ampliação dos testes automatizados do repositório.
 - [x] Workflow GitHub Actions `PWA quality checks` aprovado no commit `8bd2ea7bb7304779c8dfb4a09426fd3da4eb87e2` em 04/12/2026.
-- [x] GitHub Actions `PWA quality checks` aprovado no commit `efb44c0cb74a87326ec63fbdf2121434bce187f8` (execução 20, 07/12/2026).
+- [x] GitHub Actions `PWA quality checks` aprovado no commit `0423cdc32f2c9c33c36975dfa3b10d128b2499ae` (execução 32, 07/12/2026).\n- [x] Workflow `Generate Android PNG icons` executado com sucesso; PNGs 192×192 e 512×512, incluindo maskable, foram gerados e versionados.\n- [ ] Reexecutar PWA quality checks e Android build preflight no commit que contém os PNGs.
 - [x] GitHub Pages concluiu a implantação do mesmo commit com sucesso (execução 319).
 - [ ] Executar os testes manuais descritos em `ANDROID_QA_TEST_PLAN.md` em aparelho/navegador e com conta descartável.
 - [ ] Testar backup, restauração e preservação de dados locais.
