@@ -12,6 +12,9 @@ const required = [
   "CNAME",
   "icons/icon.svg",
   "icons/icon-maskable.svg",
+  "icons/icon-192.png",
+  "icons/icon-512.png",
+  "icons/icon-maskable-512.png",
 ];
 
 for (const file of required) {
@@ -48,6 +51,9 @@ if (existsSync("service-worker.js")) {
   }
   if (!worker.includes("payload.url || './'")) {
     errors.push("Fallback de destino das notificações deve ser relativo ao escopo do app");
+  }
+  if (!worker.includes("./icons/icon-192.png") || !worker.includes("icon: './icons/icon-192.png'")) {
+    errors.push("Service worker deve usar o ícone PNG para notificações e incluí-lo no cache offline");
   }
 }
 
