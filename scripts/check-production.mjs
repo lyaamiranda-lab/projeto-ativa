@@ -15,7 +15,7 @@ for (const check of checks) {
     const response = await fetch(new URL(check.path, base), {
       redirect: "follow",
       signal: AbortSignal.timeout(20000),
-      headers: { "user-agent": "AtivaHabitus-Production-Smoke-Test/1.0" },
+      headers: { "user-agent": "AtivaHabitus-Production-Smoke-Test/1.1" },
     });
     const body = await response.text();
     responses.set(check.path, { response, body });
@@ -25,8 +25,11 @@ for (const check of checks) {
     } else if (response.url.startsWith("http://")) {
       console.error(`FAIL ${check.path}: redirected to insecure HTTP`);
       failed = true;
+    } else if (!response.headers.get("content-type")?.toLowerCase().includes(check.type)) {
+      console.error(`FAIL ${check.path}: Content-Type inesperado (${response.headers.get("content-type")})`);
+      failed = true;
     } else {
-      console.log(`PASS ${check.path}: HTTP ${response.status}, HTTPS`);
+      console.log(`PASS ${check.path}: HTTP ${response.status}, HTTPS e Content-Type`);
     }
   } catch (error) {
     console.error(`FAIL ${check.path}: ${error.message}`);
@@ -43,12 +46,39 @@ if (manifestEntry?.response.ok) {
     if (!manifest.start_url || !manifest.scope || !Array.isArray(manifest.icons) || !manifest.icons.length) {
       throw new Error("campos essenciais ou ícones ausentes");
     }
+    const startUrl = new URL(manifest.start_url, manifestEntry.response.url);
+    const scopeUrl = new URL(manifest.scope, manifestEntry.response.url);
+    if (startUrl.origin !== new URL(base).origin || scopeUrl.origin !== new URL(base).origin) {
+      throw new Error("start_url/scope fora do domínio oficial");
+    }
+    const required = new Set(["192x192", "512x512"]);
     for (const icon of manifest.icons) {
       const iconUrl = new URL(icon.src, manifestEntry.response.url);
+      if (iconUrl.origin !== new URL(base).origin) throw new Error(`ícone fora do domínio oficial: ${icon.src}`);
       const iconResponse = await fetch(iconUrl, { redirect: "follow", signal: AbortSignal.timeout(20000) });
       if (!iconResponse.ok) throw new Error(`ícone indisponível: ${icon.src} (HTTP ${iconResponse.status})`);
+      const bytes = new Uint8Array(await iconResponse.arrayBuffer());
+      const isPng = bytes.length >= 24 &&
+        bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47 &&
+        bytes[4] === 0x0d && bytes[5] === 0x0a && bytes[6] === 0x1a && bytes[7] === 0x0a;
+      if (icon.type === "image/png") {
+        if (!isPng) throw new Error(`arquivo declarado PNG não tem assinatura PNG: ${icon.src}`);
+        const width = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).getUint32(16);
+        const height = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).getUint32(20);
+        if (icon.sizes !== `${width}x${height}`) {
+          throw new Error(`dimensão declarada ${icon.sizes} difere do arquivo ${width}x${height}: ${icon.src}`);
+        }
+        if (required.has(icon.sizes)) required.delete(icon.sizes);
+        console.log(`PASS ícone PNG ${icon.sizes}: ${icon.src}`);
+      } else if (!iconResponse.headers.get("content-type")?.toLowerCase().includes("image/svg+xml")) {
+        throw new Error(`tipo de conteúdo inesperado para ícone SVG: ${icon.src}`);
+      }
     }
-    console.log("PASS manifesto: JSON, identidade, modo standalone e ícones acessíveis");
+    if (required.size) throw new Error(`ícones PNG obrigatórios ausentes: ${[...required].join(", ")}`);
+    if (!manifest.icons.some((icon) => icon.purpose?.split(/\\s+/).includes("maskable") && icon.type === "image/png")) {
+      throw new Error("ícone PNG maskable ausente");
+    }
+    console.log("PASS manifesto: JSON, identidade, escopo, standalone e ícones públicos válidos");
   } catch (error) {
     console.error(`FAIL manifesto: ${error.message}`);
     failed = true;
@@ -58,13 +88,15 @@ if (manifestEntry?.response.ok) {
 const wwwUrl = "https://www.ativahabitus.com.br/";
 try {
   const response = await fetch(wwwUrl, { redirect: "follow", signal: AbortSignal.timeout(20000) });
-  if (!response.ok) {
-    console.error(`WARN www: HTTP ${response.status}; verificar redirecionamento/certificado`);
+  if (!response.ok || response.url.startsWith("http://")) {
+    console.error(`FAIL www: HTTP ${response.status}, destino final ${response.url}`);
+    failed = true;
   } else {
     console.log(`PASS www: HTTP ${response.status}, destino final ${response.url}`);
   }
 } catch (error) {
-  console.warn(`WARN www: ${error.message}; verificar separadamente no navegador`);
+  console.error(`FAIL www: ${error.message}`);
+  failed = true;
 }
 
 if (failed) process.exit(1);
