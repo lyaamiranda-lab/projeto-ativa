@@ -66,6 +66,7 @@ O manifesto atual declara ícones SVG. Foram gerados arquivos PNG a partir da ar
 - [ ] Fluxo de exclusão de conta testado com conta secundária descartável; confirmar exclusão no Supabase Auth e cascatas de dados.
 - [ ] Política de privacidade publicada e revisada.
 - [ ] Página externa de solicitação de exclusão publicada e acessível no domínio próprio.
+- [ ] Atualizar Site URL e Redirect URLs no Supabase conforme `SUPABASE_DOMAIN_MIGRATION.md` (requer acesso ao painel).
 - [ ] Testar cadastro, login, recuperação de senha e sincronização em dois aparelhos.
 - [x] Ajustado no código do service worker e da Edge Function de lembretes: os destinos de notificação agora são relativos ao escopo do app (`./`), funcionando tanto no endereço antigo quanto no domínio próprio.
 - [ ] Republicar a Edge Function `send-habit-reminders` no Supabase e testar o clique na notificação após a migração do domínio.
