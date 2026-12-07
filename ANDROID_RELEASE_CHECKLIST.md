@@ -48,7 +48,7 @@ Os arquivos PNG `icon-192.png`, `icon-512.png` e `icon-maskable-512.png` agora s
 
 ## Requisitos de build Android
 
-- Gerar um pacote Android como Trusted Web Activity (TWA), usando PWABuilder/Bubblewrap.
+- Gerar um pacote Android como Trusted Web Activity (TWA), usando PWABuilder/Bubblewrap, com `targetSdkVersion` 36 ou superior.
 - Confirmar que o build usa `targetSdkVersion 36` ou superior para cumprir o requisito vigente do Google Play para novos apps desde 31/08/2026.
 - Gerar e guardar o arquivo AAB para envio à Play Console.
 - Guardar com segurança o keystore e as credenciais de assinatura. Nunca colocar esses arquivos ou senhas no GitHub.
@@ -70,12 +70,13 @@ Os arquivos PNG `icon-192.png`, `icon-512.png` e `icon-maskable-512.png` agora s
 - [ ] Testar recuperação de senha, confirmação de e-mail e sincronização em segundo dispositivo no domínio próprio.
 - [ ] Testar cadastro, login, recuperação de senha e sincronização em dois aparelhos.
 - [x] Ajustado no código do service worker e da Edge Function de lembretes: os destinos de notificação agora são relativos ao escopo do app (`./`), funcionando tanto no endereço antigo quanto no domínio próprio.
-- [ ] Republicar a Edge Function `send-habit-reminders` no Supabase e testar o clique na notificação após a migração do domínio.
-- [ ] Testar notificações push e revogação da inscrição.
+- [x] Usuária confirmou que os lembretes push chegam mesmo com o aplicativo fechado.
+- [ ] Validar o clique na notificação após a migração do domínio e testar revogação da inscrição.
 - [x] Removido fallback de contato fictício `admin@example.com` da Edge Function; o assunto VAPID padrão agora usa o e-mail de suporte do projeto.
 - [x] Revisão estática inicial do código e ampliação dos testes automatizados do repositório.
 - [x] Workflow GitHub Actions `PWA quality checks` aprovado no commit `8bd2ea7bb7304779c8dfb4a09426fd3da4eb87e2` em 04/12/2026.
-- [x] GitHub Actions `PWA quality checks` aprovado no commit `0423cdc32f2c9c33c36975dfa3b10d128b2499ae` (execução 32, 07/12/2026).\n- [x] Workflow `Generate Android PNG icons` executado com sucesso; PNGs 192×192 e 512×512, incluindo maskable, foram gerados e versionados.\n- [ ] Reexecutar PWA quality checks e Android build preflight no commit que contém os PNGs.
+- [x] GitHub Actions `PWA quality checks` aprovado no commit `0423cdc32f2c9c33c36975dfa3b10d128b2499ae` (execução 32, 07/12/2026).\n- [x] Workflow `Generate Android PNG icons` executado com sucesso; PNGs 192×192 e 512×512, incluindo maskable, foram gerados e versionados.\n- [x] PWA quality checks aprovado no commit `58d41efc69a22e0ae40e4284f16a2a6edae7279b` (execução 48, 07/12/2026).
+- [ ] Executar Android build preflight novamente quando os arquivos de configuração Android forem atualizados.
 - [x] GitHub Pages concluiu a implantação do mesmo commit com sucesso (execução 319).
 - [ ] Executar os testes manuais descritos em `ANDROID_QA_TEST_PLAN.md` em aparelho/navegador e com conta descartável.
 - [ ] Testar backup, restauração e preservação de dados locais.
