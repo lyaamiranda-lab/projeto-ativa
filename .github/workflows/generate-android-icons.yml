@@ -1,0 +1,41 @@
+name: Generate Android PNG icons
+
+on:
+  push:
+    paths:
+      - "icons/icon.svg"
+      - "icons/icon-maskable.svg"
+      - "scripts/generate-android-icons.mjs"
+      - ".github/workflows/generate-android-icons.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate-icons:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Generate PNG files
+        run: |
+          npm install --no-save sharp
+          node scripts/generate-android-icons.mjs
+      - name: Commit generated icons
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add icons/icon-192.png icons/icon-512.png icons/icon-maskable-512.png
+          if git diff --cached --quiet; then
+            echo "PNG icons are already up to date."
+          else
+            git commit -m "Generate Android PNG app icons"
+            git push origin main
+          fi
