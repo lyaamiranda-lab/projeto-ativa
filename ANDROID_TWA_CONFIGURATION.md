@@ -1,6 +1,6 @@
 # Ativa Habitus — parâmetros de empacotamento TWA
 
-Este documento reúne os valores definidos para preencher o PWABuilder/Bubblewrap depois que o domínio final estiver publicado e validado por HTTPS. Não é um projeto Android compilável e não representa um AAB já gerado.
+Este documento reúne os valores definidos para preencher o PWABuilder/Bubblewrap. O domínio personalizado e HTTPS foram confirmados pela usuária em 07/12/2026. Os ícones PNG Android já estão versionados no repositório e declarados no manifesto. Este documento ainda não é um projeto Android compilável e não representa um AAB gerado.
 
 ## Valores do aplicativo
 
@@ -26,7 +26,7 @@ Este documento reúne os valores definidos para preencher o PWABuilder/Bubblewra
 - O domínio personalizado deve estar salvo nas configurações Pages do GitHub.
 - HTTPS deve estar ativo e sem erros de certificado.
 - A página inicial, manifesto, service worker, política de privacidade e página de exclusão devem responder pelo domínio final.
-- O manifesto deve declarar ícones PNG adequados para Android, incluindo ícone maskable 512 × 512.
+- [x] O manifesto declara ícones PNG adequados para Android, incluindo ícone maskable 512 × 512.
 - O package ID deve ser conferido na Play Console antes do primeiro envio. Depois da publicação, não deve ser alterado.
 
 ## Geração
