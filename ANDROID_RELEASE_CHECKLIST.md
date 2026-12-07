@@ -71,6 +71,8 @@ O manifesto atual declara ícones SVG. Foram gerados arquivos PNG a partir da ar
 - [x] Removido fallback de contato fictício `admin@example.com` da Edge Function; o assunto VAPID padrão agora usa o e-mail de suporte do projeto.
 - [x] Revisão estática inicial do código e ampliação dos testes automatizados do repositório.
 - [x] Workflow GitHub Actions `PWA quality checks` aprovado no commit `8bd2ea7bb7304779c8dfb4a09426fd3da4eb87e2` em 04/12/2026.
+- [x] GitHub Actions `PWA quality checks` aprovado no commit `efb44c0cb74a87326ec63fbdf2121434bce187f8` (execução 20, 07/12/2026).
+- [x] GitHub Pages concluiu a implantação do mesmo commit com sucesso (execução 319).
 - [ ] Executar os testes manuais descritos em `ANDROID_QA_TEST_PLAN.md` em aparelho/navegador e com conta descartável.
 - [ ] Testar backup, restauração e preservação de dados locais.
 - [ ] Testar modo offline, abertura após atualização e navegação para páginas de privacidade/exclusão.
