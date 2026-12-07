@@ -1,0 +1,25 @@
+name: Android build preflight
+
+on:
+  push:
+    paths:
+      - "manifest.webmanifest"
+      - "icons/**"
+      - "ANDROID_BUILD_PLAN.md"
+      - "scripts/check-android-preflight.mjs"
+      - ".github/workflows/android-preflight.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check Android build prerequisites
+        run: node scripts/check-android-preflight.mjs
