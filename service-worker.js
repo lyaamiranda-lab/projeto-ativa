@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ativa-habitus-v117-dominio-portavel';
+const CACHE_NAME = 'ativa-habitus-v118-png-notifications';
 const APP_FILES = [
   './',
   './index.html',
@@ -7,7 +7,10 @@ const APP_FILES = [
   './supabase-config.js',
   './manifest.webmanifest',
   './icons/icon.svg',
-  './icons/icon-maskable.svg'
+  './icons/icon-maskable.svg',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/icon-maskable-512.png'
 ];
 
 self.addEventListener('install', event => {
@@ -72,8 +75,8 @@ self.addEventListener('push', event => {
   const title = payload.title || 'Está na hora de cuidar de você 🌿';
   const options = {
     body: payload.body || 'Um pequeno passo também conta.',
-    icon: './icons/icon.svg',
-    badge: './icons/icon.svg',
+    icon: './icons/icon-192.png',
+    badge: './icons/icon-192.png',
     tag: payload.tag || 'ativa-habitus-lembrete',
     data: { url: payload.url || './' },
     renotify: false
