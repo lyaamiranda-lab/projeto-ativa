@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "br.com.ativahabitus.app",
+      "sha256_cert_fingerprints": [
+        "1E:7C:87:D7:09:BE:51:6C:DF:11:A1:2D:6E:E4:52:5A:86:E1:9E:B1:33:7A:C3:BB:D0:9E:A2:2A:AF:3D:D2:D0"
+      ]
+    }
+  }
+]
