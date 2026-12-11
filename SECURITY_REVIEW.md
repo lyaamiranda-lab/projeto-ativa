@@ -1,6 +1,6 @@
 # Ativa Habitus — revisão técnica de segurança
 
-Revisão estática do repositório em 04/12/2026. Este documento não é auditoria de penetração e não comprova a configuração real do projeto Supabase em produção.
+Revisão estática do repositório em 11/12/2026. Este documento não é auditoria de penetração e não comprova a configuração real do projeto Supabase em produção.
 
 ## Melhorias aplicadas nesta revisão
 
@@ -10,6 +10,12 @@ Revisão estática do repositório em 04/12/2026. Este documento não é auditor
 - O envio normal de lembretes continua usando a lista de inscrições e os dados de hábitos, com controle de duplicidade por inscrição, hábito e data local.
 
 ## Controles observados no código
+
+### Público-alvo e cadastro
+- O aplicativo declara público exclusivamente adulto (18 anos ou mais).
+- O formulário de cadastro exige marcar a confirmação de idade mínima antes de chamar o Supabase Auth.
+- Esse controle é uma autodeclaração; não há verificação documental ou independente da idade. A classificação de público e as respostas do Play Console devem refletir essa limitação.
+
 
 ### Autenticação e exclusão
 - A Edge Function de exclusão exige token Bearer.
@@ -52,6 +58,9 @@ Revisão estática do repositório em 04/12/2026. Este documento não é auditor
 - A exclusão pelo app remove a conta Auth; a exclusão em cascata depende do schema real. A página de privacidade não deve prometer mais do que o banco efetivamente executa.
 - O app orienta a evitar informações médicas e altamente sensíveis. Isso deve permanecer visível no produto e na ficha da loja.
 
-## Limites desta revisão
+## Estado dos testes e limites desta revisão
+
+A responsável pelo aplicativo relatou testes de sincronização e notificações push no uso do app. Esses relatos são úteis para o histórico do projeto, mas não substituem a verificação independente do banco, dos secrets, do agendamento e dos registros de execução no Supabase. Não repetir migrações nem alterar secrets apenas com base neste documento.
+
 
 Não foram executados testes autenticados no projeto Supabase, não foram inspecionados segredos do ambiente, não foi feito teste de invasão e não foi validado comportamento em aparelho Android. Os controles descritos são observações de código e precisam de confirmação operacional.
