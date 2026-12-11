@@ -46,3 +46,14 @@ Na versão de `index.html` revisada em 04/12/2026:
 - [ ] Testar exportação, restauração e exclusão com conta descartável.
 - [ ] Verificar se o pedido de exclusão remove a conta e os registros associados.
 - [ ] Só então preencher a declaração oficial da Play Console.
+
+
+## Complemento da revisão dos fluxos — 11/12/2026
+
+A revisão do código também identificou que:
+- O backup JSON e o resumo CSV podem conter conteúdo do diário (humor, gratidão e reflexão), anotações, hábitos e metas. Esses arquivos são exportados para o aparelho e não são criptografados pelo app.
+- O endpoint/token de Web Push e o fuso horário são enviados ao Supabase para habilitar lembretes. A entrega passa também pelo serviço push associado ao navegador/sistema operacional; o fornecedor efetivo pode variar conforme o ambiente.
+- A exclusão pelo app remove a conta e, pelas chaves estrangeiras confirmadas no banco, os dados remotos vinculados; não apaga arquivos exportados nem dados locais em outros aparelhos. A versão atual da Edge Function ainda precisa ser implantada e testada.
+- O app guarda cópia local de recuperação antes de substituir dados locais por dados da nuvem em determinadas situações. A retenção dessa cópia não tem expiração automática identificada na revisão do código.
+
+**Antes de preencher a declaração oficial:** confirmar no Supabase as políticas RLS de `user_app_data`, serviços push efetivamente usados, retenção de logs/backups do provedor, e testar exclusão/backup/restauração. Não declarar criptografia de arquivos exportados, nem prazo de retenção, sem evidência.
