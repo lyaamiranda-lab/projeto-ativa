@@ -18,8 +18,8 @@ Documento de trabalho para a primeira publicação Android. Não contém chaves 
 - Cor de tema: `#285b63`
 - Ícones vetoriais: `icons/icon.svg` e `icons/icon-maskable.svg`
 - Backend: Supabase; exclusão de conta implementada no código como Edge Function `delete-account`.
-- Ainda não existe pacote Android AAB no repositório.
-- Ainda não há `/.well-known/assetlinks.json`; isso é esperado até definir o identificador do pacote e as chaves de assinatura.
+- O AAB Android foi gerado fora do repositório; a revisão anterior registrou a verificação criptográfica do pacote `br.com.ativahabitus.app`, versão 1.0.0.0 / código 1. O arquivo binário e a chave de upload não devem ser armazenados no GitHub.
+- O arquivo `/.well-known/assetlinks.json` já existe no repositório. A fingerprint nele registrada ainda precisa ser comparada com o certificado **App signing** da Play Console e o endpoint público precisa ser validado.
 
 ## Domínio próprio e Digital Asset Links
 
@@ -34,7 +34,7 @@ Próximas etapas, ainda pendentes:
 5. [ ] Atualizar URL Site/Redirects no Supabase conforme `SUPABASE_DOMAIN_MIGRATION.md`.
 6. [ ] Depois do build e da assinatura Android, criar `/.well-known/assetlinks.json` com a fingerprint real.
 
-O arquivo Digital Asset Links precisa estar disponível na raiz do host em `https://ativahabitus.com.br/.well-known/assetlinks.json`, não em uma subpasta do app. Não gerar um arquivo com package ID ou fingerprint fictícios.
+O arquivo Digital Asset Links precisa estar disponível na raiz do host em `https://ativahabitus.com.br/.well-known/assetlinks.json`, não em uma subpasta do app. O arquivo já está no repositório, mas não considerar a associação validada até comparar a fingerprint com o certificado App signing e testar o endpoint publicado.
 
 ## Ícones para empacotamento
 
