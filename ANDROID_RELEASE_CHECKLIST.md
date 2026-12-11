@@ -92,3 +92,12 @@ Os arquivos PNG `icon-192.png`, `icon-512.png` e `icon-maskable-512.png` agora s
 - O `assetlinks.json` já existe no repositório, mas sua validade de associação depende da comparação da fingerprint com o certificado App signing e da validação do endpoint publicado.
 - O AAB binário e o keystore devem permanecer fora do repositório.
 - O requisito de API deve ser confirmado novamente no momento do build, pois a política do Google Play pode mudar.
+
+
+## Resultado da revisão técnica complementar — 11/12/2026
+
+- A identidade Android permanece definida como `br.com.ativahabitus.app`; o arquivo `.well-known/assetlinks.json` contém uma fingerprint SHA-256 com formato válido. **Ainda não está confirmada** contra o certificado App signing da Play Console.
+- O preflight Android automático passou no commit `0309a467e562140f931e90a60b6060edfe97839b` (execução 11). Ele verifica manifesto, ícones, package ID documentado, JSON do Digital Asset Links, ausência de keystore no checkout, limites da ficha e presença das páginas legais. Isso não compila nem valida um AAB.
+- O repositório atual contém o PWA e documentação, mas não contém projeto Android/Gradle nem o AAB binário. O AAB citado no histórico foi gerado fora do repositório; não foi possível reabrir esse arquivo nesta revisão para confirmar target SDK, permissões, assinatura e versão do artefato que será enviado.
+- Portanto, não emitir um novo pacote final nem declarar TWA validada sem o AAB final, o certificado App signing e um teste em aparelho físico.
+- A política de privacidade foi complementada em 11/12/2026 para explicar backups exportados e possível retenção técnica dos provedores. A declaração oficial de Segurança dos dados continua pendente de confirmação dos serviços, RLS, retenção e testes reais.
