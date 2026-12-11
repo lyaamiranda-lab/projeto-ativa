@@ -47,8 +47,8 @@ Deno.serve(async (req) => {
   });
   const userId = authData.user.id;
 
-  // Deleting the Auth user triggers ON DELETE CASCADE for user_app_data
-  // and push_subscriptions; push_notification_log cascades from push_subscriptions.
+  // Remove the Auth identity first. Then explicitly clean up app-owned rows as a
+  // fallback in case a production foreign key is missing its ON DELETE CASCADE.
   const { error: deleteAuthError } = await admin.auth.admin.deleteUser(userId);
   if (deleteAuthError) {
     console.error("Account deletion failed:", deleteAuthError.message);
@@ -57,5 +57,28 @@ Deno.serve(async (req) => {
     });
   }
 
-  return new Response(JSON.stringify({ success: true }), { status: 200, headers: corsHeaders });
+  const cleanupErrors: string[] = [];
+  const { error: subscriptionsError } = await admin
+    .from("push_subscriptions")
+    .delete()
+    .eq("user_id", userId);
+  if (subscriptionsError) {
+    console.error("Push subscription cleanup failed:", subscriptionsError.message);
+    cleanupErrors.push("push_subscriptions");
+  }
+
+  const { error: appDataError } = await admin
+    .from("user_app_data")
+    .delete()
+    .eq("user_id", userId);
+  if (appDataError) {
+    console.error("App data cleanup failed:", appDataError.message);
+    cleanupErrors.push("user_app_data");
+  }
+
+  return new Response(JSON.stringify({
+    success: true,
+    cleanup_pending: cleanupErrors.length > 0,
+    ...(cleanupErrors.length ? { cleanup_areas: cleanupErrors } : {}),
+  }), { status: 200, headers: corsHeaders });
 });
