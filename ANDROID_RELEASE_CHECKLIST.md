@@ -14,7 +14,7 @@ Documento de trabalho para a primeira publicação Android. Não contém chaves 
 - Manifesto: `manifest.webmanifest`
 - Nome: Ativa Habitus
 - Nome curto: Ativa Hab.
-- Package ID escolhido: `br.com.ativahabitus.app` (verificar antes do primeiro envio)
+- Package ID do AAB gerado e verificado: `br.com.ativahabitus.app` (não usar o identificador antigo `br.com.ativahabitus.twa`)
 - Cor de tema: `#285b63`
 - Ícones vetoriais: `icons/icon.svg` e `icons/icon-maskable.svg`
 - Backend: Supabase; exclusão de conta implementada no código como Edge Function `delete-account`.
@@ -30,9 +30,10 @@ Próximas etapas, ainda pendentes:
 1. [x] Configurar os quatro registros A e CNAME no Registro.br.
 2. [x] Cadastrar `ativahabitus.com.br` como domínio personalizado nas configurações Pages.
 3. [x] Confirmar DNS e HTTPS; Chrome confirmou conexão segura.
-4. [ ] Testar `www`, manifesto, service worker, privacidade e exclusão no domínio final.
-5. [ ] Atualizar URL Site/Redirects no Supabase conforme `SUPABASE_DOMAIN_MIGRATION.md`.
-6. [ ] Depois do build e da assinatura Android, criar `/.well-known/assetlinks.json` com a fingerprint real.
+4. [x] A usuária confirmou abertura segura de `www` e login/carregamento de dados no domínio próprio.
+5. [x] A usuária confirmou atualização de Site URL e Redirect URLs no Supabase.
+6. [ ] Validar por acesso externo manifesto, service worker, privacidade, exclusão e `/.well-known/assetlinks.json` após a última implantação.
+7. [ ] Comparar a fingerprint publicada no `assetlinks.json` com o certificado **App signing** da Play Console. O arquivo já existe; não recriar sem necessidade.
 
 O arquivo Digital Asset Links precisa estar disponível na raiz do host em `https://ativahabitus.com.br/.well-known/assetlinks.json`, não em uma subpasta do app. O arquivo já está no repositório, mas não considerar a associação validada até comparar a fingerprint com o certificado App signing e testar o endpoint publicado.
 
@@ -42,8 +43,8 @@ Os arquivos PNG `icon-192.png`, `icon-512.png` e `icon-maskable-512.png` agora s
 
 ## Valores que precisam ser decididos antes de gerar o pacote
 
-1. **Application ID / Package ID:** proposta aceita para a primeira versão: `br.com.ativahabitus.app`. Este será o identificador permanente do app, sujeito à verificação de disponibilidade na Play Console antes da primeira publicação. Não alterar depois de publicar, pois ele identifica o aplicativo na loja.
-2. **Versão inicial:** sugestão de trabalho `1.0.0`, código de versão `1`.
+1. **Application ID / Package ID:** `br.com.ativahabitus.app`, usado no AAB gerado e verificado anteriormente. Não publicar o pacote antigo `br.com.ativahabitus.twa`.
+2. **Versão registrada no AAB verificado:** `1.0.0.0`, código `1`. Confirmar os metadados do arquivo final antes do envio.
 3. **Nome do desenvolvedor:** usar o nome que será exibido na ficha da loja, conforme a conta Play Console.
 
 ## Requisitos de build Android
@@ -76,7 +77,8 @@ Os arquivos PNG `icon-192.png`, `icon-512.png` e `icon-maskable-512.png` agora s
 - [x] Revisão estática inicial do código e ampliação dos testes automatizados do repositório.
 - [x] Workflow GitHub Actions `PWA quality checks` aprovado no commit `8bd2ea7bb7304779c8dfb4a09426fd3da4eb87e2` em 04/12/2026.
 - [x] GitHub Actions `PWA quality checks` aprovado no commit `0423cdc32f2c9c33c36975dfa3b10d128b2499ae` (execução 32, 07/12/2026).\n- [x] Workflow `Generate Android PNG icons` executado com sucesso; PNGs 192×192 e 512×512, incluindo maskable, foram gerados e versionados.\n- [x] PWA quality checks aprovado no commit `58d41efc69a22e0ae40e4284f16a2a6edae7279b` (execução 48, 07/12/2026).
-- [ ] Executar Android build preflight novamente quando os arquivos de configuração Android forem atualizados.
+- [x] Android build preflight aprovado no commit `3ac915b8f7963242c50619781476ebdc5b6c6a33` (11/12/2026).
+- [x] PWA quality checks aprovado no commit `10260e2fb0224a42e1cb10ed0b83b617a9223426` (11/12/2026).
 - [x] GitHub Pages concluiu a implantação do mesmo commit com sucesso (execução 319).
 - [ ] Executar os testes manuais descritos em `ANDROID_QA_TEST_PLAN.md` em aparelho/navegador e com conta descartável.
 - [ ] Testar backup, restauração e preservação de dados locais.
@@ -87,7 +89,7 @@ Os arquivos PNG `icon-192.png`, `icon-512.png` e `icon-maskable-512.png` agora s
 
 ## Limitações importantes
 
-- O identificador do pacote e o certificado de assinatura não podem ser inventados antes da geração do pacote.
-- O `assetlinks.json` só pode ser finalizado depois de conhecidos o identificador do pacote e o fingerprint do certificado.
-- O arquivo AAB só poderá ser gerado após a ferramenta de empacotamento produzir o projeto Android e sua assinatura.
+- O pacote `br.com.ativahabitus.app` e um AAB verificado já foram registrados no histórico do projeto; a conferência do certificado App signing da Play Console continua pendente.
+- O `assetlinks.json` já existe no repositório, mas sua validade de associação depende da comparação da fingerprint com o certificado App signing e da validação do endpoint publicado.
+- O AAB binário e o keystore devem permanecer fora do repositório.
 - O requisito de API deve ser confirmado novamente no momento do build, pois a política do Google Play pode mudar.
