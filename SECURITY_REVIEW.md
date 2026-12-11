@@ -21,7 +21,7 @@ Revisão estática do repositório em 11/12/2026. Este documento não é auditor
 - A Edge Function de exclusão exige token Bearer.
 - O token é validado com Supabase Auth antes de obter o ID do usuário.
 - A função administrativa exclui somente o usuário autenticado identificado pelo token.
-- A limpeza de dados associados depende das chaves estrangeiras com `ON DELETE CASCADE` realmente aplicadas no banco. **Atenção:** neste repositório, as duas migrações versionadas não criam nem comprovam a constraint de `user_app_data.user_id` para `auth.users`; portanto, a exclusão integral dos dados sincronizados ainda não está demonstrada pelo código versionado.
+- A limpeza de dados associados depende das chaves estrangeiras com `ON DELETE CASCADE` realmente aplicadas no banco. A constraint de `user_app_data.user_id` para `auth.users` foi confirmada por consulta direta no projeto Supabase em 11/12/2026. **Risco de rastreabilidade:** as migrações versionadas neste repositório não criam essa constraint; portanto, o schema ativo contém uma configuração importante que ainda não está reproduzida no histórico de migrações. A exclusão em produção depende do schema ativo confirmado, não apenas dos arquivos versionados.
 
 ### Sincronização
 - A função SQL usa `SECURITY INVOKER`.
@@ -57,7 +57,7 @@ Essas verificações confirmam o estado observado no banco naquele momento; não
 
 ## Verificações pendentes no ambiente Supabase
 
-1. **Bloqueio prioritário:** conferir no banco de produção se `user_app_data.user_id` referencia `auth.users(id)` com `ON DELETE CASCADE`. Essa constraint não é criada nem comprovada pelas migrações atualmente versionadas neste repositório.
+1. **Rastreabilidade do schema:** registrar em uma migração versionada a constraint já confirmada no banco para `user_app_data.user_id` → `auth.users(id) ON DELETE CASCADE`, após conferir seu nome e a definição exata no banco. Não executar uma segunda criação sem essa inspeção.
 2. Conferir políticas RLS reais da tabela `user_app_data` para SELECT, INSERT e UPDATE, todas limitadas a `auth.uid() = user_id`.
 3. Confirmar que somente o servidor possui `SUPABASE_SERVICE_ROLE_KEY`, `VAPID_PRIVATE_KEY` e `HABIT_PUSH_CRON_SECRET`.
 4. Confirmar que `VAPID_SUBJECT` está configurado com um contato válido e que as chaves VAPID pública/privada correspondem.
@@ -69,7 +69,7 @@ Essas verificações confirmam o estado observado no banco naquele momento; não
 
 - A política descreve dados locais e dados que podem ser sincronizados. A declaração de Segurança dos dados deve refletir também os serviços técnicos que recebem dados.
 - O prazo de retenção de backups/logs do provedor não está definido nos arquivos revisados; não declarar um prazo até confirmar.
-- A função de exclusão remove a identidade Auth; a exclusão dos dados sincronizados depende do schema real. Como a constraint de `user_app_data` não está comprovada nas migrações versionadas, não considerar a remoção integral dos dados aprovada até inspecionar o banco. A página de privacidade não deve prometer mais do que o banco efetivamente executa.
+- A função de exclusão remove a identidade Auth; a exclusão dos dados sincronizados depende do schema real. A constraint de `user_app_data` foi confirmada diretamente no banco, mas ainda não está representada nas migrações versionadas; preservar essa configuração e documentá-la em migração revisada. A página de privacidade não deve prometer mais do que o banco efetivamente executa.
 - O app orienta a evitar informações médicas e altamente sensíveis. Isso deve permanecer visível no produto e na ficha da loja.
 
 ## Estado dos testes e limites desta revisão
