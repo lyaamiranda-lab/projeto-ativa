@@ -78,3 +78,40 @@ A responsável pelo aplicativo relatou testes de sincronização e notificaçõe
 
 
 Não foram executados testes autenticados no projeto Supabase, não foram inspecionados segredos do ambiente, não foi feito teste de invasão e não foi validado comportamento em aparelho Android. Os controles descritos são observações de código e precisam de confirmação operacional.
+
+
+## Revisão aprofundada dos fluxos de dados — 11/12/2026
+
+### Cadastro, sessão e recuperação
+- O cadastro chama Supabase Auth com e-mail e senha; a senha mínima validada no cliente é de 8 caracteres. A confirmação de 18+ é uma caixa de autodeclaração, não verificação de idade.
+- A confirmação de e-mail, quando habilitada no projeto, deixa a pessoa sem sessão e orienta a confirmar e depois entrar. A URL de retorno usa a URL atual da página; a recuperação de senha usa a origem e o caminho atuais. É necessário testar ambos no domínio final e em aparelho Android.
+- A inicialização restaura uma sessão existente e carrega os dados remotos. O código não mostra um fluxo de verificação independente da idade.
+
+### Sincronização e conflitos
+- Os dados locais são gravados em `localStorage`; cada gravação autenticada agenda sincronização após cerca de 900 ms.
+- A função SQL `save_user_app_data` é `SECURITY INVOKER`, exige `auth.uid()` e compara `updated_at` esperado na atualização para evitar sobrescrita silenciosa entre aparelhos.
+- Se a versão remota mudou, o cliente pausa a sincronização e pede que a pessoa saia e entre novamente para escolher qual cópia manter. Antes de aplicar dados da nuvem sobre dados locais com progresso, o app tenta preservar uma cópia local de recuperação.
+- **Pendência de risco:** a revisão do repositório não comprova as políticas RLS ativas de `user_app_data` nem os grants de produção. É obrigatório verificar SELECT/INSERT/UPDATE por `auth.uid() = user_id` antes do lançamento.
+- **Limite de recuperação:** a cópia local anterior à sincronização fica em uma chave separada do `localStorage`; o código não mostra expiração automática. A política deve explicar que o usuário pode ter cópias locais e backups exportados, e o app deve oferecer forma clara de removê-los.
+
+### Backup e restauração
+- A exportação gera arquivo JSON com todo o objeto de dados, incluindo diário, anotações, hábitos, metas e preferências. O arquivo não é criptografado pelo aplicativo; deve ser tratado como conteúdo privado e guardado em local seguro.
+- A importação aceita arquivos de até 5 MB, verifica a estrutura principal e solicita confirmação antes de substituir os dados locais. Quando há sessão, a gravação pode iniciar sincronização com a nuvem.
+- **Melhoria recomendada antes da publicação:** validar explicitamente versão do formato, limites de tamanho dos campos e tipos de todos os subobjetos; informar com destaque que a restauração substitui os dados deste aparelho e pode sincronizar a substituição para a conta. Testar backup/restauração com arquivo válido, truncado, malformado e acima do limite.
+- O resumo mensal CSV também inclui registros do diário (humor, gratidão e reflexão). Deve ser tratado como exportação de dados pessoais, não apenas como relatório agregado.
+
+### Exclusão de conta
+- O cliente pede duas confirmações, invoca a Edge Function autenticada e, após sucesso, tenta cancelar a inscrição push local, remover dados locais e encerrar a sessão.
+- A versão atual da Edge Function exclui diretamente a identidade Auth com a chave administrativa no servidor; as tabelas relacionadas dependem das cascatas confirmadas no banco. O código da função está no GitHub, mas **não há evidência de que esta versão esteja implantada no Supabase**.
+- A exclusão do armazenamento local só ocorre no aparelho que executa o comando. Outros aparelhos, arquivos exportados e cópias locais não são apagados remotamente por esse fluxo.
+- O erro do cliente avisa que a exclusão pode não ter sido concluída; não repetir sucessivas tentativas sem conferir o estado da conta.
+
+### Push e processamento por terceiros
+- O endpoint de inscrição push e o fuso horário são gravados no Supabase. O envio usa Web Push e o serviço push associado ao navegador/sistema operacional; o provedor concreto pode variar conforme o aparelho e o navegador.
+- A função percorre cada inscrição do usuário. Se houver mais de um aparelho/inscrição ativo, cada inscrição pode receber o lembrete, o que é esperado para sincronização multiaparelho.
+- O agendamento precisa executar com frequência compatível com a janela de um minuto usada pelo código. A existência da função no GitHub não comprova deploy, secrets ou cron ativos.
+
+### Privacidade e minimização
+- O JSON/CSV de backup pode conter diário e anotações livres. A política deve informar claramente a natureza desses conteúdos e que os arquivos exportados não são apagados pelo comando de exclusão da conta.
+- Não há evidência no material revisado de criptografia adicional dos arquivos de backup gerados no dispositivo. Não afirmar que esses arquivos são criptografados.
+- Não foi possível confirmar prazo de retenção de backups/logs do Supabase ou do serviço de push; manter essa informação como pendência, sem inventar prazo.
