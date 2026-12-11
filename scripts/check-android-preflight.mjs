@@ -21,7 +21,27 @@ add("Ícone maskable 512×512", iconMaskable?.width === 512 && iconMaskable?.hei
 add("Manifesto declara PNG Android", manifest.icons.some(i => i.src.endsWith(".png") && i.sizes?.includes("192")) &&
   manifest.icons.some(i => i.src.endsWith(".png") && i.sizes?.includes("512")), "192 e 512 PNG");
 add("Application ID documentado", readFileSync("ANDROID_BUILD_PLAN.md", "utf8").includes("br.com.ativahabitus.app"), "br.com.ativahabitus.app");
-add("Sem assetlinks prematuro", !existsSync(".well-known/assetlinks.json"), "Criar somente após certificado SHA-256 real");
+let assetlinksValid = false;
+let assetlinksDetail = "Arquivo ausente";
+if (existsSync(".well-known/assetlinks.json")) {
+  try {
+    const links = JSON.parse(readFileSync(".well-known/assetlinks.json", "utf8"));
+    const target = Array.isArray(links) ? links.find(item =>
+      item?.relation?.includes("delegate_permission/common.handle_all_urls") &&
+      item?.target?.namespace === "android_app" &&
+      item?.target?.package_name === "br.com.ativahabitus.app"
+    ) : null;
+    const fingerprints = target?.target?.sha256_cert_fingerprints;
+    assetlinksValid = Array.isArray(fingerprints) && fingerprints.length > 0 &&
+      fingerprints.every(value => /^[A-F0-9]{2}(?::[A-F0-9]{2}){31}$/.test(value));
+    assetlinksDetail = assetlinksValid
+      ? "JSON válido, pacote correto e fingerprint SHA-256 sintaticamente válida; comparar com App signing no Play Console"
+      : "JSON/pacote/fingerprint ausente ou inválido";
+  } catch {
+    assetlinksDetail = "JSON inválido";
+  }
+}
+add("Digital Asset Links", assetlinksValid, assetlinksDetail);
 const hasKeystore = ["android.keystore", "upload-keystore.jks", "android/upload-keystore.jks", "android/app/release.keystore"].some(existsSync);
 add("Sem keystore no repositório", !hasKeystore, "Chave de assinatura deve ficar fora do GitHub");
 
