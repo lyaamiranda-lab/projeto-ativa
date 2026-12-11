@@ -47,38 +47,43 @@ Deno.serve(async (req) => {
   });
   const userId = authData.user.id;
 
-  // Remove the Auth identity first. Then explicitly clean up app-owned rows as a
-  // fallback in case a production foreign key is missing its ON DELETE CASCADE.
-  const { error: deleteAuthError } = await admin.auth.admin.deleteUser(userId);
-  if (deleteAuthError) {
-    console.error("Account deletion failed:", deleteAuthError.message);
-    return new Response(JSON.stringify({ success: false, error: "Account deletion failed" }), {
-      status: 500, headers: corsHeaders,
-    });
-  }
-
-  const cleanupErrors: string[] = [];
-  const { error: subscriptionsError } = await admin
-    .from("push_subscriptions")
-    .delete()
-    .eq("user_id", userId);
-  if (subscriptionsError) {
-    console.error("Push subscription cleanup failed:", subscriptionsError.message);
-    cleanupErrors.push("push_subscriptions");
-  }
-
+  // Clean app-owned records before deleting the Auth identity. If cleanup fails,
+  // keep the account active so the user can retry and the data is not orphaned.
   const { error: appDataError } = await admin
     .from("user_app_data")
     .delete()
     .eq("user_id", userId);
   if (appDataError) {
     console.error("App data cleanup failed:", appDataError.message);
-    cleanupErrors.push("user_app_data");
+    return new Response(JSON.stringify({
+      success: false,
+      error: "Could not remove synchronized app data. The account was not deleted.",
+    }), { status: 500, headers: corsHeaders });
   }
 
-  return new Response(JSON.stringify({
-    success: true,
-    cleanup_pending: cleanupErrors.length > 0,
-    ...(cleanupErrors.length ? { cleanup_areas: cleanupErrors } : {}),
-  }), { status: 200, headers: corsHeaders });
+  const { error: subscriptionsError } = await admin
+    .from("push_subscriptions")
+    .delete()
+    .eq("user_id", userId);
+  if (subscriptionsError) {
+    console.error("Push subscription cleanup failed:", subscriptionsError.message);
+    return new Response(JSON.stringify({
+      success: false,
+      error: "Could not remove push subscriptions. The account was not deleted.",
+    }), { status: 500, headers: corsHeaders });
+  }
+
+  // push_notification_log is removed through its subscription foreign key.
+  const { error: deleteAuthError } = await admin.auth.admin.deleteUser(userId);
+  if (deleteAuthError) {
+    console.error("Auth account deletion failed after app-data cleanup:", deleteAuthError.message);
+    return new Response(JSON.stringify({
+      success: false,
+      error: "App data was cleaned, but the account could not be deleted. Contact support.",
+    }), { status: 500, headers: corsHeaders });
+  }
+
+  return new Response(JSON.stringify({ success: true, cleanup_pending: false }), {
+    status: 200, headers: corsHeaders,
+  });
 });
