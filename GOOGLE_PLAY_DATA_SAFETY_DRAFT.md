@@ -1,6 +1,6 @@
 # Google Play — rascunho interno de Segurança dos dados
 
-Este documento é uma preparação para preencher a seção “Segurança dos dados” da Play Console. **Não é uma declaração final nem substitui a revisão do comportamento real do app e dos serviços contratados.** Respostas devem ser confirmadas pela titular antes do envio.
+Este documento é uma preparação para preencher a seção “Segurança dos dados” da Play Console. **Não é uma declaração final nem substitui a revisão do comportamento real do app e dos serviços contratados.** O público-alvo informado é exclusivamente adulto (18+), e o cadastro oferece e-mail, nome e apelido. As demais respostas devem ser confirmadas antes do envio.
 
 ## O que a revisão do código-fonte encontrou
 
@@ -15,7 +15,7 @@ Na versão de `index.html` revisada em 04/12/2026:
 
 | Categoria provável | Exemplos no Ativa Habitus | Observação para a Play Console |
 |---|---|---|
-| Informações pessoais | E-mail de cadastro; nome/apelido se informado | Confirmar quais campos são obrigatórios e enviados ao servidor |
+| Informações pessoais | E-mail, nome e apelido informados no cadastro | O cadastro oferece os três campos; confirmar no teste de rede quais são enviados e sincronizados |
 | Conteúdo gerado pelo usuário | Hábitos, metas, rotina, anotações e diário | Parte pode ficar apenas no dispositivo; parte pode sincronizar com a conta |
 | Atividade no app | Marcações de hábitos, conclusão de tarefas e preferências | Declarar conforme os dados efetivamente transmitidos e armazenados |
 | Identificadores técnicos | Endpoint/token de push e dados técnicos da inscrição | Necessários para entregar notificações quando habilitadas |
@@ -35,7 +35,7 @@ Na versão de `index.html` revisada em 04/12/2026:
 1. O aplicativo coleta ou transmite algum dado além dos itens listados acima?
 2. Algum dado é compartilhado com terceiros além dos provedores técnicos necessários (Supabase e serviços de push do navegador)?
 3. Há logs, backups ou retenção residual no Supabase após exclusão? Qual prazo?
-4. A conta pode ser criada por menores? Qual é o público-alvo pretendido na Play Console?
+4. O público-alvo definido é exclusivamente adulto (18+). Ainda é necessário verificar se o fluxo de cadastro impede ou trata adequadamente tentativas de cadastro por menores; a classificação de público-alvo, sozinha, não comprova bloqueio técnico.
 5. O diário e as anotações podem conter dados de saúde ou outros dados sensíveis? O app deve orientar a não inserir esse tipo de informação.
 6. A política de privacidade descreve com precisão todos os dados, finalidades, provedores e prazos?
 
