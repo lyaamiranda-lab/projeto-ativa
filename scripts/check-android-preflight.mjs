@@ -64,8 +64,8 @@ add("Sem keystore/credenciais de assinatura no repositório", sensitiveFileNames
 const listingPath = "GOOGLE_PLAY_LISTING_DRAFT.md";
 if (existsSync(listingPath)) {
   const listing = readFileSync(listingPath, "utf8");
-  const shortDescription = listing.match(/## Descrição curta\\s*\\n([\\s\\S]*?)(?=\\n## )/)?.[1]?.trim() || "";
-  const fullDescription = listing.match(/## Descrição completa\\s*\\n([\\s\\S]*?)(?=\\n## )/)?.[1]?.trim() || "";
+  const shortDescription = listing.match(/## Descrição curta\s*\n([\s\S]*?)(?=\n## )/)?.[1]?.trim() || "";
+  const fullDescription = listing.match(/## Descrição completa\s*\n([\s\S]*?)(?=\n## )/)?.[1]?.trim() || "";
   add("Descrição curta dentro do limite Play", shortDescription.length > 0 && shortDescription.length <= 80,
     `${shortDescription.length}/80 caracteres`);
   add("Descrição completa dentro do limite Play", fullDescription.length > 0 && fullDescription.length <= 4000,
