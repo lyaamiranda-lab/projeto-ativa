@@ -35,7 +35,7 @@ Na versão de `index.html` revisada em 04/12/2026:
 1. O aplicativo coleta ou transmite algum dado além dos itens listados acima?
 2. Algum dado é compartilhado com terceiros além dos provedores técnicos necessários (Supabase e serviços de push do navegador)?
 3. Há logs, backups ou retenção residual no Supabase após exclusão? Qual prazo?
-4. O público-alvo definido é exclusivamente adulto (18+). Ainda é necessário verificar se o fluxo de cadastro impede ou trata adequadamente tentativas de cadastro por menores; a classificação de público-alvo, sozinha, não comprova bloqueio técnico.
+4. O público-alvo definido é exclusivamente adulto (18+). O cadastro agora exige que a pessoa marque uma confirmação declarando ter 18 anos ou mais antes de criar a conta. Essa autodeclaração não verifica documentalmente a idade nem impede que alguém informe uma idade falsa. A classificação de público-alvo e as declarações correspondentes ainda precisam ser confirmadas na Play Console.
 5. O diário e as anotações podem conter dados de saúde ou outros dados sensíveis? O app deve orientar a não inserir esse tipo de informação.
 6. A política de privacidade descreve com precisão todos os dados, finalidades, provedores e prazos?
 
