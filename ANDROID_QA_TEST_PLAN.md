@@ -59,19 +59,18 @@ Executar somente com uma conta secundária descartável, nunca com a conta pesso
 - [ ] Definir público-alvo e classificação indicativa com informações verdadeiras.
 - [ ] Preparar capturas de tela reais em Android, sem dados pessoais.
 - [ ] Revisar título, descrição curta e descrição completa da ficha da loja.
-- [ ] Conferir se o Package ID escolhido está disponível antes do primeiro envio.
+- [x] Package ID usado no AAB verificado: `br.com.ativahabitus.app`; não usar o antigo `br.com.ativahabitus.twa`.
 
 ## G. TWA / assinatura / release
 
 - [ ] Domínio final com HTTPS estável.
 - [ ] Manifesto e ícones PNG acessíveis por HTTPS.
-- [ ] Gerar TWA com Package ID `br.com.ativahabitus.app`.
-- [ ] Confirmar target SDK vigente na data do build.
-- [ ] Guardar keystore e senhas fora do GitHub, com cópia segura.
+- [x] AAB/TWA gerado fora do repositório; verificação criptográfica registrada para Package ID `br.com.ativahabitus.app`, versão 1.0.0.0 / código 1.
+- [ ] Confirmar no AAB final `targetSdkVersion` 36 ou superior e conferir versão/código.
+- [ ] Confirmar que keystore e senhas estão guardados fora do GitHub, com cópia segura.
 - [ ] Instalar e testar APK em aparelho Android físico.
-- [ ] Configurar Digital Asset Links com SHA-256 do certificado de assinatura correto.
+- [ ] Comparar Digital Asset Links com SHA-256 do certificado **App signing** da Play Console e validar endpoint público.
 - [ ] Validar que o app abre como TWA verificada.
-- [ ] Gerar AAB assinado e conferir versão/código.
 - [ ] Concluir teste fechado caso a Play Console exija para a conta.
 
 ## Critério de aprovação
