@@ -1,6 +1,6 @@
 # Ativa Habitus — preparação para Google Play
 
-Documento de trabalho para a primeira publicação Android. Não contém chaves privadas, senhas ou fingerprints.
+Documento de trabalho para a primeira publicação Android. Não contém chaves privadas ou senhas. A fingerprint pública usada em Digital Asset Links está no arquivo próprio e precisa de conferência com o certificado App signing.
 
 ## Estado conhecido
 
@@ -41,7 +41,7 @@ O arquivo Digital Asset Links precisa estar disponível na raiz do host em `http
 
 Os arquivos PNG `icon-192.png`, `icon-512.png` e `icon-maskable-512.png` agora são gerados automaticamente a partir da arte SVG aprovada e estão versionados no repositório. O manifesto declara os três PNGs, mantendo os SVGs como alternativas. Antes do build final, conferir visualmente em diferentes máscaras Android; o ícone adaptável deve manter a arte dentro da área segura.
 
-## Valores que precisam ser decididos antes de gerar o pacote
+## Metadados do pacote Android já gerado
 
 1. **Application ID / Package ID:** `br.com.ativahabitus.app`, usado no AAB gerado e verificado anteriormente. Não publicar o pacote antigo `br.com.ativahabitus.twa`.
 2. **Versão registrada no AAB verificado:** `1.0.0.0`, código `1`. Confirmar os metadados do arquivo final antes do envio.
@@ -49,9 +49,8 @@ Os arquivos PNG `icon-192.png`, `icon-512.png` e `icon-maskable-512.png` agora s
 
 ## Requisitos de build Android
 
-- Gerar um pacote Android como Trusted Web Activity (TWA), usando PWABuilder/Bubblewrap, com `targetSdkVersion` 36 ou superior.
-- Confirmar que o build usa `targetSdkVersion 36` ou superior para cumprir o requisito vigente do Google Play para novos apps desde 31/08/2026.
-- Gerar e guardar o arquivo AAB para envio à Play Console.
+- O AAB/TWA foi gerado e verificado anteriormente; antes do envio, confirmar no arquivo final que `targetSdkVersion` é 36 ou superior e que versão/código correspondem ao pacote aprovado.
+- Manter o arquivo AAB final e a chave de upload em armazenamento seguro, fora do GitHub.
 - Guardar com segurança o keystore e as credenciais de assinatura. Nunca colocar esses arquivos ou senhas no GitHub.
 - Testar o APK em um aparelho Android real antes de enviar o AAB.
 - Configurar Digital Asset Links em `/.well-known/assetlinks.json` com o package ID e o SHA-256 correto do certificado de assinatura.
