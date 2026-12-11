@@ -47,39 +47,16 @@ Deno.serve(async (req) => {
   });
   const userId = authData.user.id;
 
-  // Clean app-owned records before deleting the Auth identity. If cleanup fails,
-  // keep the account active so the user can retry and the data is not orphaned.
-  const { error: appDataError } = await admin
-    .from("user_app_data")
-    .delete()
-    .eq("user_id", userId);
-  if (appDataError) {
-    console.error("App data cleanup failed:", appDataError.message);
-    return new Response(JSON.stringify({
-      success: false,
-      error: "Could not remove synchronized app data. The account was not deleted.",
-    }), { status: 500, headers: corsHeaders });
-  }
-
-  const { error: subscriptionsError } = await admin
-    .from("push_subscriptions")
-    .delete()
-    .eq("user_id", userId);
-  if (subscriptionsError) {
-    console.error("Push subscription cleanup failed:", subscriptionsError.message);
-    return new Response(JSON.stringify({
-      success: false,
-      error: "Could not remove push subscriptions. The account was not deleted.",
-    }), { status: 500, headers: corsHeaders });
-  }
-
-  // push_notification_log is removed through its subscription foreign key.
+  // Delete the Auth identity directly and let PostgreSQL foreign-key cascades
+  // remove user_app_data, push_subscriptions, and their notification log rows.
+  // This avoids sequential cleanup calls that could leave an active account
+  // after some of its data had already been removed.
   const { error: deleteAuthError } = await admin.auth.admin.deleteUser(userId);
   if (deleteAuthError) {
-    console.error("Auth account deletion failed after app-data cleanup:", deleteAuthError.message);
+    console.error("Auth account deletion failed:", deleteAuthError.message);
     return new Response(JSON.stringify({
       success: false,
-      error: "App data was cleaned, but the account could not be deleted. Contact support.",
+      error: "Could not delete the account. No manual cleanup was attempted; contact support if the problem persists.",
     }), { status: 500, headers: corsHeaders });
   }
 
