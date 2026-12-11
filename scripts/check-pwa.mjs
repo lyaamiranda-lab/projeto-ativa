@@ -93,6 +93,13 @@ if (existsSync("supabase/functions/delete-account/index.ts")) {
   const deletion = readFileSync("supabase/functions/delete-account/index.ts", "utf8");
   if (!deletion.includes('auth.getUser(token)')) errors.push("Exclusão de conta deve validar a sessão do usuário no Supabase Auth");
   if (!deletion.includes('admin.auth.admin.deleteUser(userId)')) errors.push("Exclusão de conta não chama a remoção administrativa do usuário autenticado");
+  if (!deletion.includes('const { data: authData, error: authError } = await authClient.auth.getUser(token)')) {
+    errors.push("Exclusão deve validar o token Bearer antes de identificar a conta");
+  }
+  if (!deletion.includes('SUPABASE_SERVICE_ROLE_KEY')) errors.push("Exclusão deve usar a chave administrativa somente no servidor");
+  if (deletion.includes('.from("user_app_data").delete()') || deletion.includes('.from("push_subscriptions").delete()')) {
+    errors.push("Exclusão deve evitar limpeza sequencial; usar as chaves estrangeiras em cascata");
+  }
   if (deletion.includes('SUPABASE_SERVICE_ROLE_KEY') && deletion.includes('localStorage')) errors.push("Possível exposição indevida de chave administrativa no código de cliente");
 }
 
