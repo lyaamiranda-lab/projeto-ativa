@@ -17,7 +17,7 @@
 
 ## Estado atual
 
-O domínio definitivo está configurado no GitHub Pages e o Chrome confirmou conexão HTTPS segura em 07/12/2026. Os ícones PNG Android foram gerados automaticamente a partir da arte SVG aprovada, versionados no repositório e declarados no manifesto. A qualidade do PWA passou no commit `58d41ef` (execução GitHub Actions 48, 07/12/2026). A usuária confirmou que os lembretes push funcionam mesmo com o app fechado. A geração e assinatura do pacote Android continuam pendentes.
+O domínio definitivo está configurado no GitHub Pages e o Chrome confirmou conexão HTTPS segura em 07/12/2026. Os ícones PNG Android foram gerados automaticamente a partir da arte SVG aprovada, versionados no repositório e declarados no manifesto. A qualidade do PWA passou no commit `58d41ef` (execução GitHub Actions 48, 07/12/2026). A usuária confirmou que os lembretes push funcionam mesmo com o app fechado. O AAB Android foi gerado fora do repositório e a verificação criptográfica foi registrada para `br.com.ativahabitus.app`, versão 1.0.0.0 / código 1. Ainda faltam evidências do target SDK, instalação física e validação da TWA.
 
 ## Etapas de geração
 
@@ -25,20 +25,20 @@ O domínio definitivo está configurado no GitHub Pages e o Chrome confirmou con
 2. [ ] Validar publicamente o manifesto, o service worker, as páginas legais e os ícones no domínio HTTPS.
 3. [x] Gerar e versionar ícones PNG 192×192 e 512×512, incluindo a versão maskable, e declará-los no manifesto.
 4. [x] Validar localmente as dimensões e a estrutura dos ícones.
-5. [ ] Abrir PWABuilder, informar a URL final do PWA e selecionar Android / Trusted Web Activity.
-6. [ ] Conferir host, start URL, package ID, nome, versão e cores listados acima.
-7. [ ] Gerar o projeto/pacote e guardar o keystore em local seguro, fora do GitHub.
-8. [ ] Testar o APK em aparelho Android antes de enviar o AAB.
-9. [ ] Obter da Play Console a fingerprint SHA-256 do certificado de assinatura do app.
-10. [ ] Publicar `/.well-known/assetlinks.json` com package ID e fingerprint corretos.
-11. [ ] Validar a TWA sem barra do navegador e então enviar o AAB à Play Console.
+5. [x] Gerar o AAB Android com Package ID `br.com.ativahabitus.app`; verificação criptográfica registrada anteriormente.
+6. [ ] Conferir no AAB final o host, `applicationId`, versão/código, `targetSdkVersion` (36 ou superior) e permissões.
+7. [ ] Confirmar que o keystore e as credenciais estão guardados em local seguro, fora do GitHub.
+8. [ ] Testar a instalação/APK em aparelho Android físico.
+9. [ ] Obter na Play Console a fingerprint SHA-256 do certificado **App signing**.
+10. [ ] Comparar a fingerprint com `.well-known/assetlinks.json` e validar o endpoint HTTPS público.
+11. [ ] Validar a TWA sem barra do navegador e enviar o AAB à Play Console.
 
 ## Regras de segurança
 
 - Não colocar keystore, senha de assinatura, chave privada ou arquivo de credenciais no repositório.
 - Não inventar fingerprint SHA-256 nem criar Digital Asset Links incompleto.
 - O Package ID `br.com.ativahabitus.app` foi escolhido para a primeira versão; conferir que pode ser usado antes do primeiro envio. Após publicação, não o alterar.
-- O AAB ainda não foi gerado; este documento é planejamento, não evidência de build concluído.
+- O AAB já foi gerado fora do repositório e teve verificação criptográfica registrada; este documento não contém o binário nem substitui a conferência final do artefato e do certificado App signing.
 
 ## Observação sobre versão
 
