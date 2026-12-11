@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ativa-habitus-v118-png-notifications';
+const CACHE_NAME = 'ativa-habitus-v119-adult-signup';
 const APP_FILES = [
   './',
   './index.html',
