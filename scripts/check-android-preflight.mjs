@@ -42,8 +42,46 @@ if (existsSync(".well-known/assetlinks.json")) {
   }
 }
 add("Digital Asset Links", assetlinksValid, assetlinksDetail);
-const hasKeystore = ["android.keystore", "upload-keystore.jks", "android/upload-keystore.jks", "android/app/release.keystore"].some(existsSync);
-add("Sem keystore no repositório", !hasKeystore, "Chave de assinatura deve ficar fora do GitHub");
+// Procura artefatos de assinatura em qualquer subdiretório versionado no checkout.
+const { readdirSync } = await import("node:fs");
+const { join } = await import("node:path");
+const sensitiveFileNames = [];
+const scan = (dir) => {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name === ".git" || entry.name === "node_modules") continue;
+    const fullPath = join(dir, entry.name);
+    if (entry.isDirectory()) scan(fullPath);
+    else if (/\.(jks|keystore|p12|pfx)$/i.test(entry.name) || /^key\.properties$/i.test(entry.name)) {
+      sensitiveFileNames.push(fullPath);
+    }
+  }
+};
+scan(".");
+add("Sem keystore/credenciais de assinatura no repositório", sensitiveFileNames.length === 0,
+  sensitiveFileNames.length ? `Arquivos encontrados: ${sensitiveFileNames.join(", ")}` : "Nenhum artefato de assinatura encontrado");
+
+// Confere os limites editoriais básicos da ficha antes de copiar para a Play Console.
+const listingPath = "GOOGLE_PLAY_LISTING_DRAFT.md";
+if (existsSync(listingPath)) {
+  const listing = readFileSync(listingPath, "utf8");
+  const shortDescription = listing.match(/## Descrição curta\\s*\\n([\\s\\S]*?)(?=\\n## )/)?.[1]?.trim() || "";
+  const fullDescription = listing.match(/## Descrição completa\\s*\\n([\\s\\S]*?)(?=\\n## )/)?.[1]?.trim() || "";
+  add("Descrição curta dentro do limite Play", shortDescription.length > 0 && shortDescription.length <= 80,
+    `${shortDescription.length}/80 caracteres`);
+  add("Descrição completa dentro do limite Play", fullDescription.length > 0 && fullDescription.length <= 4000,
+    `${fullDescription.length}/4000 caracteres`);
+} else {
+  add("Rascunho da ficha Play presente", false, "GOOGLE_PLAY_LISTING_DRAFT.md ausente");
+}
+
+const privacyPath = "privacidade.html";
+const deletionPath = "excluir-conta.html";
+add("Política de privacidade e contato presentes",
+  existsSync(privacyPath) && readFileSync(privacyPath, "utf8").includes("lyakarla@hotmail.com"),
+  "Página pública e contato de suporte");
+add("Página de exclusão e contato alternativo presentes",
+  existsSync(deletionPath) && readFileSync(deletionPath, "utf8").includes("mailto:lyakarla@hotmail.com"),
+  "Página pública com canal alternativo de suporte");
 
 for (const c of checks) {
   console.log(`${c.ok ? "PASS" : "PENDENTE"} | ${c.label} | ${c.detail}`);
