@@ -41,6 +41,20 @@ Revisão estática do repositório em 11/12/2026. Este documento não é auditor
 - A revisão estática não encontrou chaves de serviço, VAPID privada ou segredo de cron nos arquivos públicos analisados.
 - O app usa conteúdo dinâmico em HTML e possui função de escape `esc()`; novos pontos que renderizem conteúdo do usuário devem manter escape contextual e validação.
 
+## Verificações operacionais já confirmadas no Supabase
+
+Em verificações realizadas no SQL Editor do projeto, foram observados os seguintes resultados:
+
+- `user_app_data.user_id` referencia `auth.users(id)` com `ON DELETE CASCADE`.
+- `push_subscriptions.user_id` referencia `auth.users(id)` com `ON DELETE CASCADE`.
+- `push_notification_log.subscription_id` referencia `push_subscriptions(id)` com `ON DELETE CASCADE`.
+- RLS está habilitado em `push_subscriptions` e `push_notification_log`; a tabela de log não possui políticas para usuários finais.
+- Os privilégios de tabela de `push_notification_log` foram revogados para `anon` e `authenticated`; a consulta posterior não retornou grants para esses papéis.
+- Foram confirmados privilégios `SELECT`, `INSERT` e `DELETE` para `service_role` em `push_notification_log`.
+- O log tinha 182 registros, duas inscrições distintas associadas ao mesmo usuário, e índice único por inscrição/hábito/data local. As duas inscrições não foram removidas porque não há confirmação de qual dispositivo ainda está em uso.
+
+Essas verificações confirmam o estado observado no banco naquele momento; não provam que a versão atual da Edge Function de exclusão já esteja publicada nem substituem um teste ponta a ponta com conta descartável.
+
 ## Verificações pendentes no ambiente Supabase
 
 1. **Bloqueio prioritário:** conferir no banco de produção se `user_app_data.user_id` referencia `auth.users(id)` com `ON DELETE CASCADE`. Essa constraint não é criada nem comprovada pelas migrações atualmente versionadas neste repositório.
