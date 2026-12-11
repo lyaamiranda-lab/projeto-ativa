@@ -99,5 +99,37 @@ try {
   failed = true;
 }
 
+
+const assetlinksPath = "/.well-known/assetlinks.json";
+try {
+  const response = await fetch(new URL(assetlinksPath, base), {
+    redirect: "follow",
+    signal: AbortSignal.timeout(20000),
+    headers: { "user-agent": "AtivaHabitus-Production-Smoke-Test/1.2" },
+  });
+  if (!response.ok || response.url.startsWith("http://")) {
+    throw new Error(`HTTP ${response.status}, destino final ${response.url}`);
+  }
+  if (!response.headers.get("content-type")?.toLowerCase().includes("application/json")) {
+    throw new Error(`Content-Type inesperado (${response.headers.get("content-type")})`);
+  }
+  const links = await response.json();
+  const target = Array.isArray(links) ? links.find(item =>
+    item?.relation?.includes("delegate_permission/common.handle_all_urls") &&
+    item?.target?.namespace === "android_app" &&
+    item?.target?.package_name === "br.com.ativahabitus.app"
+  ) : null;
+  const fingerprints = target?.target?.sha256_cert_fingerprints;
+  if (!Array.isArray(fingerprints) || !fingerprints.length ||
+      !fingerprints.every(value => /^[A-F0-9]{2}(?::[A-F0-9]{2}){31}$/.test(value))) {
+    throw new Error("relação, pacote Android ou fingerprint SHA-256 ausente/inválido");
+  }
+  console.log(`PASS ${assetlinksPath}: HTTPS, JSON, pacote Android e fingerprint sintaticamente válida`);
+  console.log("ATENÇÃO: comparar a fingerprint com o certificado App signing no Play Console.");
+} catch (error) {
+  console.error(`FAIL ${assetlinksPath}: ${error.message}`);
+  failed = true;
+}
+
 if (failed) process.exit(1);
 console.log("Verificação de produção concluída.");
