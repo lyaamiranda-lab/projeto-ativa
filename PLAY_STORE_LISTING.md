@@ -15,7 +15,7 @@ Com o aplicativo, você pode:
 - Organizar atividades da rotina, definir horários e registrar o que foi concluído.
 - Registrar humor, gratidão e reflexões em um diário pessoal.
 - Criar metas e acompanhar o andamento de cada objetivo.
-- Conhecer e organizar seus pilares de cuidado: corpo, mente, propósito, lar e conexões.
+- Conhecer e organizar seus pilares de cuidado: corpo, mente, fé, lar e família.
 - Consultar calendário, histórico e indicadores de evolução.
 - Comparar seus registros mensais e exportar um resumo em CSV.
 - Fazer backup dos seus dados em arquivo JSON e restaurá-lo quando necessário.
