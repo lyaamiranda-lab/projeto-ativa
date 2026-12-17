@@ -41,10 +41,9 @@ Na versão de `index.html` revisada em 04/12/2026:
 
 ## Próxima validação técnica
 
-- [ ] Revisar a configuração do Supabase e as políticas RLS.
-- [ ] Confirmar serviços externos carregados pelo app e pelo backend.
-- [ ] Testar exportação, restauração e exclusão com conta descartável.
-- [ ] Verificar se o pedido de exclusão remove a conta e os registros associados.
+- [ ] Confirmar apenas os serviços ativos no Supabase e o agendamento de push; não presumir que o código esteja publicado.
+- [ ] Confirmar o teste de exclusão já relatado pela titular e, quando possível, repetir com conta descartável para evidência de publicação.
+- [ ] Conferir a retenção técnica dos provedores antes de informar prazos específicos.
 - [ ] Só então preencher a declaração oficial da Play Console.
 
 
@@ -53,7 +52,17 @@ Na versão de `index.html` revisada em 04/12/2026:
 A revisão do código também identificou que:
 - O backup JSON e o resumo CSV podem conter conteúdo do diário (humor, gratidão e reflexão), anotações, hábitos e metas. Esses arquivos são exportados para o aparelho e não são criptografados pelo app.
 - O endpoint/token de Web Push e o fuso horário são enviados ao Supabase para habilitar lembretes. A entrega passa também pelo serviço push associado ao navegador/sistema operacional; o fornecedor efetivo pode variar conforme o ambiente.
-- A exclusão pelo app remove a conta e, pelas chaves estrangeiras confirmadas no banco, os dados remotos vinculados; não apaga arquivos exportados nem dados locais em outros aparelhos. A versão atual da Edge Function ainda precisa ser implantada e testada.
+- A exclusão pelo app remove a conta e, pelas chaves estrangeiras confirmadas no banco, os dados remotos vinculados; não apaga arquivos exportados nem dados locais em outros aparelhos. A existência do código da Edge Function não comprova que a versão esteja publicada nem que o agendamento esteja ativo. Confirmar somente o status de implantação e uma entrega de teste antes de declarar lembretes como disponíveis.
 - O app guarda cópia local de recuperação antes de substituir dados locais por dados da nuvem em determinadas situações. A retenção dessa cópia não tem expiração automática identificada na revisão do código.
 
 **Antes de preencher a declaração oficial:** confirmar no Supabase as políticas RLS de `user_app_data`, serviços push efetivamente usados, retenção de logs/backups do provedor, e testar exclusão/backup/restauração. Não declarar criptografia de arquivos exportados, nem prazo de retenção, sem evidência.
+
+
+## Atualização de revisão — 17/12/2026
+
+- O código cliente atual contém inscrição Web Push com endpoint, chaves técnicas e fuso horário enviados ao Supabase quando a pessoa habilita o recurso.
+- O service worker atual recebe eventos `push` e exibe a notificação, inclusive sem uma janela do app aberta, se o navegador/sistema entregar o evento.
+- A Edge Function `send-habit-reminders` contém modo de envio agendado, consulta inscrições, dados de hábitos e horários locais, evita duplicidade por hábito/data e usa segredos de servidor.
+- O código da função, isoladamente, não confirma implantação, configuração de segredos ou agendamento ativo no Supabase. A entrega em Android final permanece pendente de teste operacional.
+- O código de exclusão valida a sessão e solicita exclusão do usuário Auth; o banco usa chaves estrangeiras com cascata para dados vinculados conforme as migrações versionadas. A experiência de exclusão foi relatada como bem-sucedida pela titular, mas a declaração final deve se apoiar no comportamento de produção e não afirmar remoção de cópias locais/exportadas ou prazo de backups do provedor.
+- A versão final do app Android (AAB) não está no repositório; package ID, target SDK, permissões e assinatura precisam ser conferidos no binário efetivamente enviado.
