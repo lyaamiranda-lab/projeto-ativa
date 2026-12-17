@@ -19,7 +19,7 @@ Status: texto editorial revisado. A publicação depende da validação do pacot
 Ativa Habitus
 
 ## Descrição curta
-Cultive hábitos, organize sua rotina, registre reflexões e acompanhe seu progresso.
+Cultive hábitos, organize sua rotina e acompanhe seu progresso.
 
 ## Descrição completa
 
