@@ -62,7 +62,7 @@ Os arquivos PNG `icon-192.png`, `icon-512.png` e `icon-maskable-512.png` agora s
 - [x] Domínio personalizado cadastrado nas configurações Pages do GitHub.
 - [x] HTTPS ativo e conexão segura confirmada em https://ativahabitus.com.br.
 - [x] Validar abertura de `www` com conexão segura (confirmação da usuária).
-- [ ] Validar manifesto, service worker, privacidade e exclusão no domínio próprio por acesso externo; a tentativa de conferência nesta revisão não conseguiu acessar os endpoints.
+- [ ] Validar manifesto, service worker, privacidade, exclusão e Digital Asset Links no domínio próprio por acesso externo.
 - [x] Atualizar Site URL e Redirect URLs do Supabase para o domínio próprio; a usuária confirmou login e dados carregados no novo domínio.
 - [ ] Fluxo de exclusão de conta testado com conta secundária descartável; confirmar exclusão no Supabase Auth e cascatas de dados.
 - [ ] Confirmar por acesso externo a publicação e o conteúdo da política de privacidade.
@@ -70,7 +70,7 @@ Os arquivos PNG `icon-192.png`, `icon-512.png` e `icon-maskable-512.png` agora s
 - [ ] Testar recuperação de senha, confirmação de e-mail e sincronização em segundo dispositivo no domínio próprio.
 - [ ] Testar cadastro, login, recuperação de senha e sincronização em dois aparelhos.
 - [x] Ajustado no código do service worker e da Edge Function de lembretes: os destinos de notificação agora são relativos ao escopo do app (`./`), funcionando tanto no endereço antigo quanto no domínio próprio.
-- [x] Usuária confirmou que os lembretes push chegam mesmo com o aplicativo fechado.
+- [ ] Confirmar operacionalmente a entrega de push com o app fechado na versão Android final; código e service worker existem, mas agendamento e envio em produção ainda não foram comprovados nesta revisão.
 - [ ] Validar o clique na notificação após a migração do domínio e testar revogação da inscrição.
 - [x] Removido fallback de contato fictício `admin@example.com` da Edge Function; o assunto VAPID padrão agora usa o e-mail de suporte do projeto.
 - [x] Revisão estática inicial do código e ampliação dos testes automatizados do repositório.
