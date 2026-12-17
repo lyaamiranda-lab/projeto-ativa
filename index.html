@@ -203,8 +203,8 @@ function exportMonthlySummary() {
   const rows = [
     ['Resumo mensal - Ativa Habitus', monthName],
     ['Indicador', 'Quantidade'],
-    ['Hábitos concluídos', Object.entries(data.checks || {}).filter(([date]) => date.startsWith(monthKey)).reduce((sum, [, ids]) => sum + (Array.isArray(ids) ? new Set(ids).size : 0), 0)],
-    ['Dias com registros de hábitos', Object.entries(data.checks || {}).filter(([date, ids]) => date.startsWith(monthKey) && Array.isArray(ids) && new Set(ids).size > 0).length],
+    ['Hábitos concluídos', Object.entries(data.checks || {}).filter(([date]) => date.startsWith(monthKey)).reduce((sum, [, ids]) => sum + validRecordedHabitIds(ids).length, 0)],
+    ['Dias com registros de hábitos', Object.entries(data.checks || {}).filter(([date, ids]) => date.startsWith(monthKey) && validRecordedHabitIds(ids).length > 0).length],
     ['Atividades da rotina concluídas', Object.entries(data.routineChecks || {}).filter(([date]) => date.startsWith(monthKey)).reduce((sum, [, ids]) => sum + (Array.isArray(ids) ? new Set(ids).size : 0), 0)],
     [],
     ['Área', 'Hábitos concluídos'],
@@ -214,7 +214,7 @@ function exportMonthlySummary() {
   ];
   for (let day = 1; day <= daysInMonth; day++) {
     const date = monthKey + '-' + String(day).padStart(2, '0');
-    const habits = Array.isArray(data.checks?.[date]) ? new Set(data.checks[date]).size : 0;
+    const habits = validRecordedHabitIds(data.checks?.[date]).length;
     const routine = Array.isArray(data.routineChecks?.[date]) ? new Set(data.routineChecks[date]).size : 0;
     rows.push([new Date(year, selectedDate.getMonth(), day).toLocaleDateString('pt-BR'), habits, routine]);
   }
