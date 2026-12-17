@@ -17,7 +17,7 @@
 
 ## Estado atual
 
-O domínio definitivo está configurado no GitHub Pages e o Chrome confirmou conexão HTTPS segura em 07/12/2026. Os ícones PNG Android foram gerados automaticamente a partir da arte SVG aprovada, versionados no repositório e declarados no manifesto. A qualidade do PWA passou no commit `58d41ef` (execução GitHub Actions 48, 07/12/2026). A usuária confirmou que os lembretes push funcionam mesmo com o app fechado. O AAB Android foi gerado fora do repositório e a verificação criptográfica foi registrada para `br.com.ativahabitus.app`, versão 1.0.0.0 / código 1. Ainda faltam evidências do target SDK, instalação física e validação da TWA.
+O domínio definitivo está configurado no GitHub Pages e o Chrome confirmou conexão HTTPS segura em 07/12/2026. Os ícones PNG Android foram gerados automaticamente a partir da arte SVG aprovada, versionados no repositório e declarados no manifesto. A qualidade do PWA passou no commit `58d41ef` (execução GitHub Actions 48, 07/12/2026). A disponibilidade dos lembretes push em segundo plano ainda precisa ser confirmada operacionalmente no Android final e no agendamento do Supabase. O AAB Android foi gerado fora do repositório e a verificação criptográfica foi registrada para `br.com.ativahabitus.app`, versão 1.0.0.0 / código 1. Ainda faltam evidências do target SDK, instalação física e validação da TWA.
 
 ## Etapas de geração
 
