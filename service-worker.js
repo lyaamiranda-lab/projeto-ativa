@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ativa-habitus-v120-screen-review';
+const CACHE_NAME = 'ativa-habitus-v121-ui-review';
 const APP_FILES = [
   './',
   './index.html',
