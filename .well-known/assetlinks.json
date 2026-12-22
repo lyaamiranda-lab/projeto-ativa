@@ -1,11 +1,15 @@
+
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "br.com.ativahabitus.app",
       "sha256_cert_fingerprints": [
-        "1E:7C:87:D7:09:BE:51:6C:DF:11:A1:2D:6E:E4:52:5A:86:E1:9E:B1:33:7A:C3:BB:D0:9E:A2:2A:AF:3D:D2:D0"
+        "1E:7C:87:D7:09:BE:51:6C:DF:11:A1:2D:6E:E4:52:5A:86:E1:9E:B1:33:7A:C3:BB:D0:9E:A2:2A:AF:3D:D2:D0",
+        "87:66:08:8B:68:42:C2:F0:AA:C1:FC:BC:51:B0:0C:95:C5:3A:3A:32:B2:DC:0E:6D:E2:B5:C8:85:9D:40:A3:70"
       ]
     }
   }
